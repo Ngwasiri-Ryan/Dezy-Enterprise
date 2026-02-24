@@ -1,3 +1,64 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-bg",
+      "description": "Abstract creative design background",
+      "imageUrl": "https://images.unsplash.com/photo-1759163454470-bb9c1a4ff6ba?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxhYnN0cmFjdCUyMGNyZWF0aXZlfGVufDB8fHx8MTc3MTg1Nzg0NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract creative"
+    },
+    {
+      "id": "arts-hero",
+      "description": "Graphic design and print workshop",
+      "imageUrl": "https://images.unsplash.com/photo-1763198461775-b6c989180ca2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwcmludCUyMHN0dWRpb3xlbnwwfHx8fDE3NzE5Njk3Mzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "print studio"
+    },
+    {
+      "id": "studios-hero",
+      "description": "Professional photography studio setup",
+      "imageUrl": "https://images.unsplash.com/photo-1545242640-7c9e9cc07d23?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwaG90b2dyYXBoeSUyMHN0dWRpb3xlbnwwfHx8fDE3NzE5Njk3Mzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "photography studio"
+    },
+    {
+      "id": "design-portfolio-1",
+      "description": "Brand identity showcase",
+      "imageUrl": "https://images.unsplash.com/photo-1636247499734-893da2bcfc1c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YnJhbmRpbmclMjBkZXNpZ258ZW58MHx8fHwxNzcxOTY5NzM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "branding design"
+    },
+    {
+      "id": "print-portfolio-1",
+      "description": "Screen printed apparel",
+      "imageUrl": "https://images.unsplash.com/photo-1558704164-ab7a0016c1f3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxzY3JlZW4lMjBwcmludGluZ3xlbnwwfHx8fDE3NzE4NzU5NTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "screen printing"
+    },
+    {
+      "id": "photo-portfolio-1",
+      "description": "Portrait photography",
+      "imageUrl": "https://images.unsplash.com/photo-1624711517157-25991163e537?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwb3J0cmFpdCUyMHBob3RvZ3JhcGh5fGVufDB8fHx8MTc3MTg3ODE0Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "portrait photography"
+    },
+    {
+      "id": "video-portfolio-1",
+      "description": "Video production set",
+      "imageUrl": "https://images.unsplash.com/photo-1612548403247-aa2873e9422d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx2aWRlbyUyMHByb2R1Y3Rpb258ZW58MHx8fHwxNzcxODk1MzA4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "video production"
+    },
+    {
+      "id": "arts-service-1",
+      "description": "Engraved stone art",
+      "imageUrl": "https://images.unsplash.com/photo-1763890418145-7b060f0ec3df?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxzdG9uZSUyMGVuZ3JhdmluZ3xlbnwwfHx8fDE3NzE5Njk3Mzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "stone engraving"
+    },
+    {
+      "id": "founder-portrait",
+      "description": "Professional portrait of the founder",
+      "imageUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NzE4ODk3NDJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "professional portrait"
+    },
+    {
+      "id": "behind-scenes",
+      "description": "Creative team working together",
+      "imageUrl": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjcmVhdGl2ZSUyMHRlYW18ZW58MHx8fHwxNzcxOTY5NzM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "creative team"
+    }
+  ]
 }
