@@ -1,3 +1,6 @@
+
+"use client";
+
 import React from 'react';
 import Link from 'next/link';
 import { Mail, Phone, MapPin, ArrowUpRight, MessageCircle, Instagram, Facebook } from 'lucide-react';
@@ -89,8 +92,8 @@ const Footer = () => {
               <div>
                 <Link href="/studios" className="text-white font-bold text-sm hover:text-[#06A77D] transition-colors block mb-2">Dezy Studios (Media)</Link>
                 <ul className="space-y-2">
-                  {['Photography', 'Videography', 'Creative Campaigns'].map(item => (
-                    <li key={item} className="text-white/40 text-xs font-medium">{item}</li>
+                  {['Photography', 'Videography', 'Web Development'].map(item => (
+                    <li key={item} className="text-white/40 text-xs font-medium">{item === 'Web Development' ? 'Web Dev (Partner)' : item}</li>
                   ))}
                 </ul>
               </div>

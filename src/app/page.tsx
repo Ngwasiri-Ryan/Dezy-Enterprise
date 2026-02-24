@@ -1,7 +1,8 @@
+
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, Sparkles, Camera, MessageCircle, Instagram, Facebook } from 'lucide-react';
+import { ArrowRight, Sparkles, Camera, MessageCircle, Instagram, Facebook, Code2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { cn } from '@/lib/utils';
@@ -132,6 +133,51 @@ export default function Home() {
                 </div>
               </div>
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Web Development Section */}
+      <section className="py-40 bg-background relative overflow-hidden">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
+          <div className="bg-card p-12 md:p-24 rounded-[4rem] border border-white/5 shadow-2xl relative overflow-hidden flex flex-col lg:flex-row items-center gap-20">
+            <div className="absolute top-0 right-0 w-96 h-96 bg-[#06A77D]/5 blur-[120px] pointer-events-none" />
+            <div className="lg:w-3/5 relative z-10">
+              <div className="w-16 h-16 rounded-2xl bg-[#06A77D]/10 flex items-center justify-center text-[#06A77D] mb-10">
+                <Code2 className="w-8 h-8" />
+              </div>
+              <span className="text-[#06A77D] font-bold tracking-[0.5em] uppercase text-[10px] mb-6 block">Complete Digital Presence</span>
+              <h2 className="font-headline text-5xl md:text-7xl font-bold text-white mb-8 tracking-tighter">Web Development <br/><span className="text-white/30 italic">By Ngwasiri Ryan</span></h2>
+              <p className="text-white/40 text-xl leading-relaxed font-medium mb-12 max-w-2xl">
+                We don't just create beautiful visuals—we bring them to life online. In partnership with lead developer Ngwasiri Ryan, we build high-performance websites that showcase your brand with artisanal detail.
+              </p>
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-6 mb-12">
+                {["Custom Design", "E-commerce", "Performance"].map(f => (
+                  <div key={f} className="flex items-center gap-3 text-white/60 text-sm font-bold uppercase tracking-widest">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#06A77D]" /> {f}
+                  </div>
+                ))}
+              </div>
+              <Button size="lg" asChild className="bg-[#06A77D] hover:bg-[#06A77D]/90 text-white rounded-2xl px-12 h-16 font-bold text-lg shadow-2xl shadow-[#06A77D]/20">
+                <Link href="/services/web-development">EXPLORE WEB SERVICES</Link>
+              </Button>
+            </div>
+            <div className="lg:w-2/5 relative">
+              <div className="relative aspect-square rounded-[3rem] overflow-hidden border border-white/10 rotate-3 group-hover:rotate-0 transition-transform duration-1000">
+                <Image 
+                  src="https://picsum.photos/seed/web-home/800/800" 
+                  alt="Web Development Showcase" 
+                  fill 
+                  className="object-cover grayscale group-hover:grayscale-0 transition-all"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
+              </div>
+              <div className="absolute -bottom-10 -left-10 bg-background border border-white/5 p-8 rounded-3xl shadow-2xl backdrop-blur-xl max-w-[240px]">
+                <div className="w-12 h-12 rounded-full bg-[#06A77D] flex items-center justify-center text-white font-bold mb-4">NR</div>
+                <p className="text-white font-bold text-lg leading-tight mb-1">Ngwasiri Ryan</p>
+                <p className="text-white/30 text-[9px] font-bold uppercase tracking-widest">Lead Digital Partner</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>

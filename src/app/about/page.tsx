@@ -2,7 +2,7 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Target, Heart, Zap, Award, Globe, Sparkles, Milestone } from 'lucide-react';
+import { Target, Heart, Zap, Award, Globe, Sparkles, Milestone, Code2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Testimonials from '@/components/sections/Testimonials';
@@ -57,6 +57,34 @@ export default function AboutPage() {
             <div className="absolute bottom-12 left-12 right-12 bg-black/40 backdrop-blur-2xl p-8 rounded-3xl border border-white/10">
               <p className="text-white font-bold text-2xl mb-1">Derrick Binda</p>
               <p className="text-white/40 text-[10px] font-bold uppercase tracking-widest">Founder & Creative Director</p>
+            </div>
+          </div>
+        </section>
+
+        {/* Partnership Section */}
+        <section className="mb-40">
+          <div className="flex items-center gap-6 mb-20">
+            <Code2 className="w-10 h-10 text-[#06A77D]" />
+            <h2 className="font-headline text-5xl font-bold text-white">OUR CREATIVE PARTNERS</h2>
+          </div>
+          <div className="bg-card p-12 md:p-20 rounded-[4rem] border border-white/5 relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-96 h-96 bg-[#06A77D]/5 blur-[120px] pointer-events-none" />
+            <div className="grid lg:grid-cols-3 gap-16 items-center relative z-10">
+              <div className="lg:col-span-2">
+                <p className="text-white/40 text-xl leading-relaxed font-medium mb-10">
+                  Dezy Enterprise's digital presence is powered by lead developer <span className="text-white">Ngwasiri Ryan</span>. Commissioned to build our entire web platform, Ryan brings technical mastery that matches our creative excellence. This partnership extends to our clients—when your project needs a digital home, Ryan ensures it's as beautifully functional as it is visually stunning.
+                </p>
+                <Button size="lg" asChild className="bg-[#06A77D] hover:bg-[#06A77D]/90 text-white rounded-2xl px-10 h-16 font-bold">
+                  <Link href="/services/web-development">EXPLORE WEB SERVICES</Link>
+                </Button>
+              </div>
+              <div className="bg-background/50 backdrop-blur-xl p-10 rounded-[3rem] border border-white/10 text-center">
+                <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-[#06A77D] to-[#00D9FF] flex items-center justify-center text-white font-bold text-3xl mb-6 mx-auto border-4 border-white/5 shadow-2xl">
+                  NR
+                </div>
+                <h4 className="text-white text-xl font-bold mb-1">Ngwasiri Ryan</h4>
+                <p className="text-white/30 text-xs font-bold uppercase tracking-widest">Lead Developer</p>
+              </div>
             </div>
           </div>
         </section>

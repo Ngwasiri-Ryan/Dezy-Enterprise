@@ -1,7 +1,8 @@
+
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Camera, Video, Clapperboard, MonitorPlay, Users, ArrowRight, MessageCircle, Phone, Mail } from 'lucide-react';
+import { Camera, Video, Clapperboard, MonitorPlay, Users, ArrowRight, MessageCircle, Phone, Mail, Code2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Testimonials from '@/components/sections/Testimonials';
@@ -11,6 +12,13 @@ export default function StudiosPage() {
     { title: 'Photography', icon: Camera, desc: 'Portrait, event, lifestyle, and high-end product photography that captures the perfect moment.', hint: 'photography' },
     { title: 'Videography', icon: Video, desc: 'Promotional videos, event coverage, and storytelling through cinematic visuals.', hint: 'videography' },
     { title: 'Editing & Retouching', icon: MonitorPlay, desc: 'Professional post-production to ensure every image and frame looks its absolute best.', hint: 'video editing' },
+    { 
+      title: 'Web Development', 
+      icon: Code2, 
+      desc: 'High-performance digital solutions by Ngwasiri Ryan. Custom websites that bring your visual brand to life online.', 
+      isPartner: true,
+      hint: 'web development' 
+    },
     { title: 'Brand Campaigns', icon: Clapperboard, desc: 'Comprehensive creative direction and visual production for marketing campaigns.', hint: 'marketing' },
     { title: 'Social Content', icon: Users, desc: 'Short-form, engaging video content optimized for TikTok, Reels, and YouTube.', hint: 'social media' },
   ];
@@ -46,7 +54,7 @@ export default function StudiosPage() {
               <span className="text-[#06A77D] font-bold tracking-[0.4em] uppercase text-[10px] mb-6 block">Visionary Production</span>
               <h2 className="font-headline text-5xl md:text-6xl font-bold text-white mb-10 leading-[1.1]">The Art of <br/>Visual Narrative</h2>
               <p className="text-xl text-white/40 mb-12 leading-relaxed font-medium">
-                At Dezy Studios, we curate moods and craft visual narratives that resonate. Whether you need professional portraits or a full-scale commercial production, our team brings technical mastery and creative vision.
+                At Dezy Studios, we curate moods and craft visual narratives that resonate. Whether you need professional portraits, a full-scale commercial production, or a high-performance digital showcase, our team brings technical mastery and creative vision.
               </p>
               <div className="grid grid-cols-2 gap-8">
                 <div className="bg-card p-10 rounded-3xl border border-white/5">
@@ -72,7 +80,12 @@ export default function StudiosPage() {
           <h3 className="font-headline text-4xl font-bold mb-20 text-center text-white">Studio Services</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
             {services.map((service, idx) => (
-              <div key={service.title} className="group bg-card p-12 rounded-[3.5rem] border border-white/5 hover:border-[#06A77D]/30 transition-all duration-700">
+              <div key={service.title} className="group bg-card p-12 rounded-[3.5rem] border border-white/5 hover:border-[#06A77D]/30 transition-all duration-700 relative overflow-hidden">
+                {service.isPartner && (
+                  <div className="absolute top-8 right-8 px-3 py-1 rounded-full bg-[#06A77D]/10 border border-[#06A77D]/20 text-[#06A77D] text-[10px] font-bold uppercase tracking-widest">
+                    Partner Service
+                  </div>
+                )}
                 <div className="w-20 h-20 rounded-2xl bg-white/5 flex items-center justify-center mb-10 group-hover:bg-[#06A77D] group-hover:text-white transition-all duration-500">
                   <service.icon className="w-10 h-10" />
                 </div>
@@ -80,7 +93,7 @@ export default function StudiosPage() {
                 <p className="text-white/40 text-lg leading-relaxed mb-10 font-medium">
                   {service.desc}
                 </p>
-                <div className="relative aspect-video rounded-3xl overflow-hidden bg-secondary border border-white/5">
+                <div className="relative aspect-video rounded-3xl overflow-hidden bg-secondary border border-white/5 mb-8">
                    <Image 
                     src={`https://picsum.photos/seed/${idx + 50}/600/400`}
                     alt={service.title}
@@ -88,6 +101,11 @@ export default function StudiosPage() {
                     className="object-cover opacity-60 group-hover:opacity-100 transition-all duration-1000 grayscale group-hover:grayscale-0 group-hover:scale-105"
                   />
                 </div>
+                {service.title === 'Web Development' && (
+                  <Button variant="link" asChild className="p-0 text-[#06A77D] font-bold h-auto hover:no-underline group/btn uppercase tracking-[0.2em] text-[10px]">
+                    <Link href="/services/web-development" className="flex items-center gap-3">EXPLORE DIGITAL <ArrowRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-2" /></Link>
+                  </Button>
+                )}
               </div>
             ))}
           </div>

@@ -1,9 +1,10 @@
+
 "use client";
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, ChevronDown, Sparkles, Camera, Instagram, Phone, MessageCircle } from 'lucide-react';
+import { Menu, X, ChevronDown, Sparkles, Camera, Instagram, Phone, MessageCircle, Code2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import {
@@ -35,7 +36,8 @@ const Navbar = () => {
 
   const divisions = [
     { name: 'Dezy Arts', href: '/arts', icon: Sparkles, color: 'text-[#FF6B35]', desc: 'Design & Print' },
-    { name: 'Dezy Studios', href: '/studios', icon: Camera, color: 'text-[#06A77D]', desc: 'Photography & Video' },
+    { name: 'Dezy Studios', href: '/studios', icon: Camera, color: 'text-[#06A77D]', desc: 'Visual Media' },
+    { name: 'Web Development', href: '/services/web-development', icon: Code2, color: 'text-[#06A77D]', desc: 'Digital Solutions', isPartner: true },
   ];
 
   const socialIcons = [
@@ -67,15 +69,20 @@ const Navbar = () => {
               <DropdownMenuTrigger className="flex items-center gap-1.5 font-medium text-white/80 hover:text-white transition-colors outline-none text-[10px] uppercase tracking-[0.2em]">
                 Services <ChevronDown className="w-3.5 h-3.5" />
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="start" className="w-64 p-3 bg-card border-white/10">
+              <DropdownMenuContent align="start" className="w-72 p-3 bg-card border-white/10">
                 {divisions.map((div) => (
                   <DropdownMenuItem key={div.name} asChild className="p-3 cursor-pointer rounded-xl focus:bg-white/5">
                     <Link href={div.href} className="flex flex-col">
-                      <div className="flex items-center gap-3 font-semibold text-white">
-                        <div className={cn("p-1.5 rounded-lg bg-white/5", div.color)}>
-                          <div.icon className="w-4 h-4" />
+                      <div className="flex items-center justify-between w-full">
+                        <div className="flex items-center gap-3 font-semibold text-white">
+                          <div className={cn("p-1.5 rounded-lg bg-white/5", div.color)}>
+                            <div.icon className="w-4 h-4" />
+                          </div>
+                          {div.name}
                         </div>
-                        {div.name}
+                        {div.isPartner && (
+                          <span className="text-[8px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#06A77D]/10 text-[#06A77D] border border-[#06A77D]/20">Partner</span>
+                        )}
                       </div>
                       <span className="text-[11px] text-muted-foreground ml-9 uppercase tracking-wider mt-1">{div.desc}</span>
                     </Link>
@@ -143,7 +150,12 @@ const Navbar = () => {
               >
                 <div.icon className={cn("w-6 h-6", div.color)} />
                 <div className="flex flex-col">
-                  <span className="font-bold text-lg text-white">{div.name}</span>
+                  <div className="flex items-center gap-2">
+                    <span className="font-bold text-lg text-white">{div.name}</span>
+                    {div.isPartner && (
+                      <span className="text-[8px] font-bold uppercase px-1.5 py-0.5 rounded bg-[#06A77D]/10 text-[#06A77D]">Partner</span>
+                    )}
+                  </div>
                   <span className="text-xs text-muted-foreground uppercase tracking-widest">{div.desc}</span>
                 </div>
               </Link>
