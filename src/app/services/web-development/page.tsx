@@ -17,7 +17,11 @@ import {
   Layers,
   Rocket,
   Search,
-  MessageCircle
+  MessageCircle,
+  Handshake,
+  Sparkles,
+  Cpu,
+  Globe
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -84,26 +88,55 @@ export default function WebDevelopmentPage() {
     { num: "04", title: "Launch & Support", desc: "Your site goes live on fast, reliable hosting. We provide training and ongoing support for success.", icon: Rocket, time: "Ongoing" }
   ];
 
+  const uvps = [
+    {
+      title: "Unified Creative Vision",
+      desc: "Most businesses need separate vendors for design, photography, and web development. With Dezy Enterprise, your brand identity, visual content, and digital platform all come from one cohesive creative ecosystem.",
+      icon: Sparkles
+    },
+    {
+      title: "Design-First Development",
+      desc: "Unlike typical dev agencies that bolt design onto code, our websites are built by someone deeply embedded in the creative process—ensuring your digital presence feels as intentional as every other brand touchpoint.",
+      icon: Layers
+    },
+    {
+      title: "Modern Tech Stack",
+      desc: "Built with Next.js 15, React, and Tailwind CSS—the same technologies powering the world's fastest and most scalable websites.",
+      icon: Cpu
+    },
+    {
+      title: "Local + International",
+      desc: "Based in Derby but serving clients globally. Your timezone, your language, your needs—we provide high-performance digital solutions worldwide.",
+      icon: Globe
+    }
+  ];
+
   return (
     <div className="bg-background min-h-screen">
       {/* Hero */}
-      <section className="relative h-[70vh] flex items-center justify-center overflow-hidden border-b border-white/5">
-        <div className="absolute inset-0 z-0 opacity-5">
+      <section className="relative h-[80vh] flex items-center justify-center overflow-hidden border-b border-white/5">
+        <div className="absolute inset-0 z-0 opacity-10">
           <div className="h-full w-full bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px]" />
         </div>
         <div className="max-w-[1400px] mx-auto px-6 lg:px-12 relative z-10 text-center">
           <span className="text-[#06A77D] font-bold tracking-[0.5em] uppercase text-[10px] mb-6 block">DEZY STUDIOS × NGWASIRI RYAN</span>
-          <h1 className="font-headline text-6xl md:text-8xl font-bold mb-8 text-white tracking-tighter leading-[0.9]">
-            WEB <span className="text-[#06A77D] italic">DEVELOPMENT</span>
+          <h1 className="font-headline text-6xl md:text-9xl font-bold mb-8 text-white tracking-tighter leading-[0.9]">
+            WEB <span className="text-gradient-studios italic">DEVELOPMENT</span>
           </h1>
-          <p className="text-xl md:text-2xl text-white/40 max-w-2xl mx-auto leading-relaxed font-medium mb-12">
-            Digital experiences that elevate your brand. Translating creative vision into high-performance web realities.
+          <div className="flex items-center justify-center gap-3 mb-12">
+            <Handshake className="w-5 h-5 text-[#06A77D]" />
+            <p className="text-xl md:text-2xl text-white/40 max-w-2xl font-medium">
+              In partnership with <span className="text-white">Ngwasiri Ryan</span>
+            </p>
+          </div>
+          <p className="text-xl text-white/30 max-w-2xl mx-auto leading-relaxed font-medium mb-12">
+            Digital experiences that bring your visual identity to life online. Fast, beautiful, and reliable.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-            <Button size="lg" asChild className="bg-[#06A77D] hover:bg-[#06A77D]/90 text-white rounded-2xl px-12 h-16 font-bold text-lg shadow-2xl shadow-[#06A77D]/20">
+            <Button size="lg" asChild className="bg-[#06A77D] hover:bg-[#06A77D]/90 text-white rounded-2xl px-12 h-16 font-bold text-lg shadow-2xl shadow-[#06A77D]/20 transition-all hover:scale-105">
               <Link href="/portfolio">VIEW PORTFOLIO</Link>
             </Button>
-            <Button size="lg" variant="outline" asChild className="border-white/10 text-white hover:bg-white/5 h-16 rounded-2xl px-12 font-bold text-lg backdrop-blur-sm">
+            <Button size="lg" variant="outline" asChild className="border-white/10 text-white hover:bg-white/5 h-16 rounded-2xl px-12 font-bold text-lg backdrop-blur-sm transition-all hover:scale-105">
               <Link href="/contact">START A PROJECT</Link>
             </Button>
           </div>
@@ -123,29 +156,46 @@ export default function WebDevelopmentPage() {
                 <h2 className="font-headline text-3xl font-bold text-white mb-2">Ngwasiri Ryan</h2>
                 <p className="text-[#06A77D] font-bold text-sm uppercase tracking-widest mb-8">Lead Developer & Digital Architect</p>
                 <p className="text-white/40 text-lg leading-relaxed mb-10">
-                  Commissioned to build Dezy Enterprise's digital presence, Ryan brings technical excellence and creative problem-solving to every project. Specializing in Next.js and high-performance web experiences.
+                  Commissioned to build Dezy Enterprise's digital presence, Ryan brings technical excellence and creative problem-solving to every project. Specializing in high-performance web experiences that align with our artistic standards.
                 </p>
                 <div className="flex flex-wrap gap-3">
-                  {["Next.js 15", "React", "Tailwind", "TypeScript"].map(t => (
+                  {["Next.js 15", "React", "Tailwind", "TypeScript", "Vercel"].map(t => (
                     <span key={t} className="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-white/60 text-xs font-bold">{t}</span>
                   ))}
                 </div>
               </div>
             </div>
             <div>
-              <h2 className="font-headline text-5xl font-bold text-white mb-10">Creative Meets Code</h2>
+              <h2 className="font-headline text-5xl font-bold text-white mb-10">Creative Vision <br/><span className="text-[#06A77D]">Meets Technical Mastery</span></h2>
               <div className="space-y-8 text-white/40 text-xl leading-relaxed font-medium">
                 <p>
                   At Dezy Enterprise, we believe the best digital experiences happen when design and development work in harmony. Our partnership with lead developer Ngwasiri Ryan represents this philosophy.
                 </p>
                 <p>
-                  Every website we build starts with the same attention to detail that defines our photography and design work. The result? Digital experiences that don't just look beautiful—they perform flawlessly.
+                  Every website we build starts with the same attention to detail that defines our photography and design work. The result? Digital extensions of our creative services that don't just look beautiful—they perform flawlessly.
                 </p>
                 <div className="border-l-4 border-[#06A77D] pl-8 py-4 italic text-[#06A77D]/80">
                   "Ryan is the digital architect who translates our artistic vision into seamless virtual experiences."
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* UVP Section */}
+      <section className="py-32 border-t border-white/5">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
+            {uvps.map((uvp) => (
+              <div key={uvp.title} className="bg-card/50 p-10 rounded-[2.5rem] border border-white/5 hover:border-[#06A77D]/20 transition-all">
+                <div className="w-12 h-12 rounded-xl bg-[#06A77D]/10 flex items-center justify-center text-[#06A77D] mb-8">
+                  <uvp.icon className="w-6 h-6" />
+                </div>
+                <h4 className="text-xl font-bold text-white mb-4">{uvp.title}</h4>
+                <p className="text-white/30 text-sm leading-relaxed">{uvp.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -184,7 +234,7 @@ export default function WebDevelopmentPage() {
           <header className="flex items-end justify-between mb-24">
             <div>
               <span className="text-[#06A77D] font-bold tracking-[0.4em] uppercase text-[10px] mb-6 block">Case Studies</span>
-              <h2 className="font-headline text-5xl font-bold text-white">Featured Projects</h2>
+              <h2 className="font-headline text-5xl font-bold text-white">Proven Portfolio</h2>
             </div>
             <Button variant="link" asChild className="text-[#06A77D] p-0 font-bold h-auto hover:no-underline group text-[10px] uppercase tracking-[0.4em]">
               <Link href="/portfolio" className="flex items-center gap-3">ALL WEB PROJECTS <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-2" /></Link>
@@ -201,7 +251,7 @@ export default function WebDevelopmentPage() {
                     className="object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                    <Button asChild className="bg-white text-black rounded-xl font-bold px-8 h-12">
+                    <Button asChild className="bg-[#06A77D] text-white rounded-xl font-bold px-8 h-12 transition-all hover:scale-105 hover:bg-[#06A77D]/90">
                       <a href={p.link} target="_blank" rel="noopener noreferrer">VIEW LIVE SITE <ExternalLink className="ml-2 w-4 h-4" /></a>
                     </Button>
                   </div>
@@ -219,7 +269,7 @@ export default function WebDevelopmentPage() {
                     </div>
                   </div>
                   <div className="flex items-center justify-between border-t border-white/5 pt-8">
-                    <span className="text-[10px] font-bold text-white/20 uppercase tracking-[0.3em]">Built: 2024</span>
+                    <span className="text-[10px] font-bold text-white/20 uppercase tracking-[0.3em]">Built by Ngwasiri Ryan</span>
                     <a href={p.link} target="_blank" rel="noopener noreferrer" className="text-[#06A77D] font-bold text-[10px] uppercase tracking-[0.2em] flex items-center gap-2 group/link">
                       VISIT SITE <ArrowRight className="w-3 h-3 transition-transform group-hover/link:translate-x-1" />
                     </a>
@@ -231,25 +281,20 @@ export default function WebDevelopmentPage() {
         </div>
       </section>
 
-      {/* Process */}
-      <section className="py-32 bg-[#0A0A0A] relative overflow-hidden">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
-          <header className="text-center mb-32">
-            <span className="text-[#06A77D] font-bold tracking-[0.4em] uppercase text-[10px] mb-6 block">Collaboration</span>
-            <h2 className="font-headline text-5xl font-bold text-white">How We Build</h2>
+      {/* Tech Stack */}
+      <section className="py-32 bg-[#050505]">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-12 text-center">
+          <header className="mb-20">
+            <span className="text-[#06A77D] font-bold tracking-[0.4em] uppercase text-[10px] mb-6 block">The Stack</span>
+            <h2 className="font-headline text-4xl font-bold text-white mb-6">Built With Modern Technology</h2>
+            <p className="text-white/30 max-w-2xl mx-auto">Every project leverages cutting-edge frameworks to ensure performance, scalability, and the same attention to detail we bring to every design.</p>
           </header>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 relative">
-            <div className="absolute top-1/2 left-0 right-0 h-px bg-white/5 hidden lg:block -translate-y-1/2" />
-            {steps.map((s) => (
-              <div key={s.num} className="relative z-10 flex flex-col items-center text-center">
-                <div className="w-20 h-20 rounded-full bg-gradient-to-tr from-[#06A77D] to-[#00D9FF] flex items-center justify-center text-white text-2xl font-bold border-4 border-background shadow-2xl mb-10 group-hover:scale-110 transition-transform">
-                  {s.num}
-                </div>
-                <h4 className="text-xl font-bold text-white mb-4">{s.title}</h4>
-                <p className="text-white/30 text-sm leading-relaxed mb-6 px-4">{s.desc}</p>
-                <div className="flex items-center gap-2 text-[#06A77D] text-[10px] font-bold uppercase tracking-widest">
-                  <Clock className="w-3 h-3" /> {s.time}
-                </div>
+          <div className="flex flex-wrap justify-center gap-8 md:gap-16">
+            {["Next.js 15", "React", "TypeScript", "Tailwind CSS", "Vercel", "ShadCN UI"].map((tech) => (
+              <div key={tech} className="group">
+                <p className="text-2xl md:text-4xl font-headline font-bold text-white/10 group-hover:text-[#06A77D] transition-colors duration-500 cursor-default uppercase tracking-tighter">
+                  {tech}
+                </p>
               </div>
             ))}
           </div>
@@ -260,12 +305,12 @@ export default function WebDevelopmentPage() {
       <section className="py-40 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-tr from-[#06A77D] to-[#00D9FF] opacity-10" />
         <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
-          <h2 className="font-headline text-5xl md:text-7xl font-bold text-white mb-10 tracking-tight leading-none">Ready to build your <br/><span className="italic opacity-50">digital home?</span></h2>
+          <h2 className="font-headline text-5xl md:text-7xl font-bold text-white mb-10 tracking-tight leading-none">Ready to build the <br/><span className="text-[#06A77D] italic font-light">remarkable?</span></h2>
           <p className="text-white/40 mb-16 text-xl leading-relaxed font-medium">
-            Let's discuss your project and bring your digital vision to life with technical excellence and creative mastery.
+            Let's discuss your project and bring your digital vision to life with unified creative vision and technical mastery.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-            <Button size="lg" asChild className="bg-[#06A77D] hover:bg-[#06A77D]/90 text-white rounded-3xl px-14 h-20 text-xl font-bold shadow-2xl shadow-[#06A77D]/20 group">
+            <Button size="lg" asChild className="bg-[#06A77D] hover:bg-[#06A77D]/90 text-white rounded-3xl px-14 h-20 text-xl font-bold shadow-2xl shadow-[#06A77D]/20 group transition-all hover:scale-105">
               <Link href="/contact">START PROJECT <ArrowRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" /></Link>
             </Button>
             <Button size="lg" variant="outline" asChild className="border-white/10 text-white hover:bg-white/5 h-20 rounded-3xl px-12 font-bold text-xl backdrop-blur-sm transition-all hover:scale-105">

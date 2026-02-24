@@ -2,7 +2,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, Sparkles, Camera, MessageCircle, Instagram, Facebook, Code2 } from 'lucide-react';
+import { ArrowRight, Sparkles, Camera, MessageCircle, Instagram, Facebook, Code2, Handshake } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { cn } from '@/lib/utils';
@@ -143,13 +143,18 @@ export default function Home() {
           <div className="bg-card p-12 md:p-24 rounded-[4rem] border border-white/5 shadow-2xl relative overflow-hidden flex flex-col lg:flex-row items-center gap-20">
             <div className="absolute top-0 right-0 w-96 h-96 bg-[#06A77D]/5 blur-[120px] pointer-events-none" />
             <div className="lg:w-3/5 relative z-10">
-              <div className="w-16 h-16 rounded-2xl bg-[#06A77D]/10 flex items-center justify-center text-[#06A77D] mb-10">
-                <Code2 className="w-8 h-8" />
+              <div className="flex items-center gap-4 mb-10">
+                <div className="w-16 h-16 rounded-2xl bg-[#06A77D]/10 flex items-center justify-center text-[#06A77D]">
+                  <Code2 className="w-8 h-8" />
+                </div>
+                <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center text-white/20">
+                  <Handshake className="w-6 h-6" />
+                </div>
               </div>
-              <span className="text-[#06A77D] font-bold tracking-[0.5em] uppercase text-[10px] mb-6 block">Complete Digital Presence</span>
-              <h2 className="font-headline text-5xl md:text-7xl font-bold text-white mb-8 tracking-tighter">Web Development <br/><span className="text-white/30 italic">By Ngwasiri Ryan</span></h2>
+              <span className="text-[#06A77D] font-bold tracking-[0.5em] uppercase text-[10px] mb-6 block">In partnership with Ngwasiri Ryan</span>
+              <h2 className="font-headline text-5xl md:text-7xl font-bold text-white mb-8 tracking-tighter">Digital Experiences <br/><span className="text-white/30 italic">Built for the Web</span></h2>
               <p className="text-white/40 text-xl leading-relaxed font-medium mb-12 max-w-2xl">
-                We don't just create beautiful visuals—we bring them to life online. In partnership with lead developer Ngwasiri Ryan, we build high-performance websites that showcase your brand with artisanal detail.
+                We bring your visual identity to life online. In collaboration with lead developer Ngwasiri Ryan, we extend our creative services into the digital realm, building high-performance websites that are as functional as they are beautiful.
               </p>
               <div className="grid grid-cols-2 md:grid-cols-3 gap-6 mb-12">
                 {["Custom Design", "E-commerce", "Performance"].map(f => (
@@ -158,7 +163,7 @@ export default function Home() {
                   </div>
                 ))}
               </div>
-              <Button size="lg" asChild className="bg-[#06A77D] hover:bg-[#06A77D]/90 text-white rounded-2xl px-12 h-16 font-bold text-lg shadow-2xl shadow-[#06A77D]/20">
+              <Button size="lg" asChild className="bg-[#06A77D] hover:bg-[#06A77D]/90 text-white rounded-2xl px-12 h-16 font-bold text-lg shadow-2xl shadow-[#06A77D]/20 transition-all hover:scale-105">
                 <Link href="/services/web-development">EXPLORE WEB SERVICES</Link>
               </Button>
             </div>
@@ -228,7 +233,7 @@ export default function Home() {
         <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
           <div className="bg-card rounded-[4rem] p-16 md:p-32 text-center relative overflow-hidden border border-white/5 shadow-2xl">
             <div className="absolute top-0 right-0 w-96 h-96 bg-accent/5 blur-[120px] pointer-events-none" />
-            <h2 className="font-headline text-6xl md:text-8xl font-bold text-white mb-10 tracking-tighter">LET'S BUILD THE <br/><span className="italic opacity-50 font-light">REMARKABLE</span></h2>
+            <h2 className="font-headline text-6xl md:text-[100px] font-bold text-white mb-10 tracking-tighter">LET'S BUILD THE <br/><span className="italic opacity-50 font-light">REMARKABLE</span></h2>
             <p className="text-white/30 text-xl mb-16 max-w-xl mx-auto leading-relaxed font-medium">
               Accepting new collaborations for the upcoming creative season.
             </p>

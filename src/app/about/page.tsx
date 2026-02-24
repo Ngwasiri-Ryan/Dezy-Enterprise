@@ -2,7 +2,7 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Target, Heart, Zap, Award, Globe, Sparkles, Milestone, Code2 } from 'lucide-react';
+import { Target, Heart, Zap, Award, Globe, Sparkles, Milestone, Code2, Handshake } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Testimonials from '@/components/sections/Testimonials';
@@ -64,18 +64,18 @@ export default function AboutPage() {
         {/* Partnership Section */}
         <section className="mb-40">
           <div className="flex items-center gap-6 mb-20">
-            <Code2 className="w-10 h-10 text-[#06A77D]" />
-            <h2 className="font-headline text-5xl font-bold text-white">OUR CREATIVE PARTNERS</h2>
+            <Handshake className="w-10 h-10 text-[#06A77D]" />
+            <h2 className="font-headline text-5xl font-bold text-white">CREATIVE PARTNERSHIPS</h2>
           </div>
           <div className="bg-card p-12 md:p-20 rounded-[4rem] border border-white/5 relative overflow-hidden">
             <div className="absolute top-0 right-0 w-96 h-96 bg-[#06A77D]/5 blur-[120px] pointer-events-none" />
             <div className="grid lg:grid-cols-3 gap-16 items-center relative z-10">
               <div className="lg:col-span-2">
                 <p className="text-white/40 text-xl leading-relaxed font-medium mb-10">
-                  Dezy Enterprise's digital presence is powered by lead developer <span className="text-white">Ngwasiri Ryan</span>. Commissioned to build our entire web platform, Ryan brings technical mastery that matches our creative excellence. This partnership extends to our clients—when your project needs a digital home, Ryan ensures it's as beautifully functional as it is visually stunning.
+                  In partnership with lead developer <span className="text-white">Ngwasiri Ryan</span>, we extend our creative services into the digital realm. Ryan brings technical mastery that matches our creative excellence, ensuring your digital home is as beautifully functional as it is visually stunning.
                 </p>
-                <Button size="lg" asChild className="bg-[#06A77D] hover:bg-[#06A77D]/90 text-white rounded-2xl px-10 h-16 font-bold">
-                  <Link href="/services/web-development">EXPLORE WEB SERVICES</Link>
+                <Button size="lg" asChild className="bg-[#06A77D] hover:bg-[#06A77D]/90 text-white rounded-2xl px-10 h-16 font-bold shadow-2xl shadow-[#06A77D]/20 transition-all hover:scale-105">
+                  <Link href="/services/web-development">EXPLORE DIGITAL SERVICES</Link>
                 </Button>
               </div>
               <div className="bg-background/50 backdrop-blur-xl p-10 rounded-[3rem] border border-white/10 text-center">
@@ -83,7 +83,7 @@ export default function AboutPage() {
                   NR
                 </div>
                 <h4 className="text-white text-xl font-bold mb-1">Ngwasiri Ryan</h4>
-                <p className="text-white/30 text-xs font-bold uppercase tracking-widest">Lead Developer</p>
+                <p className="text-[#06A77D] text-[10px] font-bold uppercase tracking-widest">Lead Digital Partner</p>
               </div>
             </div>
           </div>
@@ -119,7 +119,7 @@ export default function AboutPage() {
                 To empower brands with a unique visual identity that blends artisanal craftsmanship with modern digital innovation.
               </p>
             </div>
-            <Button size="lg" asChild className="w-fit h-16 rounded-2xl bg-black text-white px-10">
+            <Button size="lg" asChild className="w-fit h-16 rounded-2xl bg-black text-white px-10 hover:scale-105 transition-all">
               <Link href="/contact">JOIN OUR MISSION</Link>
             </Button>
           </div>
@@ -139,14 +139,14 @@ export default function AboutPage() {
         {/* Testimonials Grid */}
         <Testimonials 
           layout="grid" 
-          title="What Our Clients Say" 
-          subtitle="Real stories from our global community of creators and luxury brands." 
+          title="Trusted by Creators & Businesses" 
+          subtitle="Real stories from our global community who've experienced the Dezy difference." 
         />
 
         {/* CTA */}
         <section className="text-center py-20 border-t border-white/5">
           <h2 className="font-headline text-6xl md:text-8xl font-bold mb-12 text-white tracking-tighter">READY TO <br/>COLLABORATE?</h2>
-          <Button size="lg" asChild className="rounded-full px-16 h-20 bg-accent hover:bg-accent/90 text-white text-xl font-bold">
+          <Button size="lg" asChild className="rounded-full px-16 h-20 bg-accent hover:bg-accent/90 text-white text-xl font-bold transition-all hover:scale-105">
             <Link href="/contact">WORK WITH US</Link>
           </Button>
         </section>
