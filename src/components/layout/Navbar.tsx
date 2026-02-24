@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, ChevronDown, Sparkles, Camera } from 'lucide-react';
+import { Menu, X, ChevronDown, Sparkles, Camera, Instagram, Phone, MessageCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import {
@@ -38,9 +38,15 @@ const Navbar = () => {
     { name: 'Dezy Studios', href: '/studios', icon: Camera, color: 'text-[#06A77D]', desc: 'Photography & Video' },
   ];
 
+  const socialIcons = [
+    { icon: MessageCircle, href: "https://wa.link/o0x965", color: "hover:text-[#25D366]", label: "WhatsApp" },
+    { icon: Instagram, href: "https://instagram.com/dezyarts", color: "hover:text-[#E1306C]", label: "Instagram" },
+    { icon: Phone, href: "tel:+447857369910", color: "hover:text-accent", label: "Call Us" },
+  ];
+
   return (
     <nav className={cn(
-      "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
+      "fixed top-0 left-0 right-0 z-[100] transition-all duration-500",
       scrolled ? "bg-background/90 backdrop-blur-xl py-4 border-b border-white/5" : "bg-transparent py-8"
     )}>
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12 flex items-center justify-between">
@@ -56,39 +62,58 @@ const Navbar = () => {
 
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-10">
-          <DropdownMenu>
-            <DropdownMenuTrigger className="flex items-center gap-1.5 font-medium text-white/80 hover:text-white transition-colors outline-none text-sm uppercase tracking-widest">
-              Services <ChevronDown className="w-3.5 h-3.5" />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" className="w-64 p-3 bg-card border-white/10">
-              {divisions.map((div) => (
-                <DropdownMenuItem key={div.name} asChild className="p-3 cursor-pointer rounded-xl focus:bg-white/5">
-                  <Link href={div.href} className="flex flex-col">
-                    <div className="flex items-center gap-3 font-semibold text-white">
-                      <div className={cn("p-1.5 rounded-lg bg-white/5", div.color)}>
-                        <div.icon className="w-4 h-4" />
+          <div className="flex items-center gap-8">
+            <DropdownMenu>
+              <DropdownMenuTrigger className="flex items-center gap-1.5 font-medium text-white/80 hover:text-white transition-colors outline-none text-[10px] uppercase tracking-[0.2em]">
+                Services <ChevronDown className="w-3.5 h-3.5" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start" className="w-64 p-3 bg-card border-white/10">
+                {divisions.map((div) => (
+                  <DropdownMenuItem key={div.name} asChild className="p-3 cursor-pointer rounded-xl focus:bg-white/5">
+                    <Link href={div.href} className="flex flex-col">
+                      <div className="flex items-center gap-3 font-semibold text-white">
+                        <div className={cn("p-1.5 rounded-lg bg-white/5", div.color)}>
+                          <div.icon className="w-4 h-4" />
+                        </div>
+                        {div.name}
                       </div>
-                      {div.name}
-                    </div>
-                    <span className="text-[11px] text-muted-foreground ml-9 uppercase tracking-wider mt-1">{div.desc}</span>
-                  </Link>
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
+                      <span className="text-[11px] text-muted-foreground ml-9 uppercase tracking-wider mt-1">{div.desc}</span>
+                    </Link>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
 
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              href={link.href}
-              className={cn(
-                "text-sm font-medium uppercase tracking-widest transition-all relative after:absolute after:bottom-[-4px] after:left-1/2 after:w-0 after:h-[1px] after:bg-accent after:transition-all after:duration-300 hover:after:left-0 hover:after:w-full",
-                pathname === link.href ? "text-accent after:w-full after:left-0" : "text-white/60 hover:text-white"
-              )}
-            >
-              {link.name}
-            </Link>
-          ))}
+            {navLinks.map((link) => (
+              <Link
+                key={link.name}
+                href={link.href}
+                className={cn(
+                  "text-[10px] font-bold uppercase tracking-[0.2em] transition-all relative after:absolute after:bottom-[-4px] after:left-1/2 after:w-0 after:h-[1px] after:bg-accent after:transition-all after:duration-300 hover:after:left-0 hover:after:w-full",
+                  pathname === link.href ? "text-accent after:w-full after:left-0" : "text-white/60 hover:text-white"
+                )}
+              >
+                {link.name}
+              </Link>
+            ))}
+          </div>
+
+          <div className="h-6 w-px bg-white/10" />
+
+          <div className="flex items-center gap-5">
+            {socialIcons.map((item, idx) => (
+              <a 
+                key={idx} 
+                href={item.href} 
+                target={item.href.startsWith('http') ? "_blank" : undefined}
+                rel={item.href.startsWith('http') ? "noopener noreferrer" : undefined}
+                className={cn("text-white/40 transition-all duration-300 hover:scale-110", item.color)}
+                title={item.label}
+              >
+                <item.icon className="w-5 h-5" />
+              </a>
+            ))}
+          </div>
           
           <Button asChild className="rounded-xl h-12 px-8 bg-white text-black hover:bg-white/90 font-bold transition-all hover:scale-105">
             <Link href="/contact">LET'S TALK</Link>
@@ -106,7 +131,7 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="md:hidden fixed inset-0 top-[80px] bg-background border-t border-white/5 p-8 flex flex-col gap-8 animate-in fade-in slide-in-from-top-4 duration-500">
+        <div className="md:hidden fixed inset-0 top-[80px] bg-background border-t border-white/5 p-8 flex flex-col gap-8 animate-in fade-in slide-in-from-top-4 duration-500 overflow-y-auto pb-32">
           <div className="flex flex-col gap-6">
             <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-muted-foreground">Divisions</span>
             {divisions.map((div) => (
@@ -138,9 +163,31 @@ const Navbar = () => {
               </Link>
             ))}
           </div>
-          <Button asChild className="mt-auto w-full h-16 text-lg rounded-2xl bg-accent hover:bg-accent/90">
-            <Link href="/contact" onClick={() => setIsOpen(false)}>Start a Project</Link>
-          </Button>
+          <div className="h-px bg-white/5 w-full" />
+          
+          <div className="flex flex-col gap-6">
+            <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-muted-foreground">Quick Contact</span>
+            <div className="grid gap-3">
+              <Button asChild className="h-14 rounded-2xl bg-[#25D366] hover:bg-[#25D366]/90 text-white font-bold text-base justify-start px-6">
+                <a href="https://wa.link/o0x965" target="_blank" rel="noopener noreferrer">
+                  <MessageCircle className="mr-3 w-5 h-5" /> WhatsApp Us
+                </a>
+              </Button>
+              <Button variant="outline" asChild className="h-14 rounded-2xl border-white/10 text-white hover:bg-white/5 font-bold text-base justify-start px-6">
+                <a href="tel:+447857369910">
+                  <Phone className="mr-3 w-5 h-5" /> Call: +44 7857 369910
+                </a>
+              </Button>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-center gap-8 pt-4">
+             {socialIcons.map((item, idx) => (
+               <a key={idx} href={item.href} className="text-white/40 hover:text-white transition-colors">
+                 <item.icon className="w-8 h-8" />
+               </a>
+             ))}
+          </div>
         </div>
       )}
     </nav>

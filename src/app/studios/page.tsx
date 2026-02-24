@@ -1,8 +1,7 @@
-
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Camera, Video, Clapperboard, MonitorPlay, Users, ArrowRight } from 'lucide-react';
+import { Camera, Video, Clapperboard, MonitorPlay, Users, ArrowRight, MessageCircle, Phone, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Testimonials from '@/components/sections/Testimonials';
@@ -33,7 +32,7 @@ export default function StudiosPage() {
           <h1 className="font-headline text-6xl md:text-8xl font-bold mb-8 tracking-tighter leading-[0.9]">
             DEZY <span className="text-[#06A77D] italic">STUDIOS</span>
           </h1>
-          <p className="text-xl md:text-2xl text-white/60 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-xl md:text-2xl text-white/60 max-w-2xl mx-auto leading-relaxed font-medium">
             Cinematic visuals that capture the essence of your story. High-end production for the modern age.
           </p>
         </div>
@@ -46,21 +45,21 @@ export default function StudiosPage() {
             <div>
               <span className="text-[#06A77D] font-bold tracking-[0.4em] uppercase text-[10px] mb-6 block">Visionary Production</span>
               <h2 className="font-headline text-5xl md:text-6xl font-bold text-white mb-10 leading-[1.1]">The Art of <br/>Visual Narrative</h2>
-              <p className="text-xl text-white/40 mb-12 leading-relaxed">
+              <p className="text-xl text-white/40 mb-12 leading-relaxed font-medium">
                 At Dezy Studios, we curate moods and craft visual narratives that resonate. Whether you need professional portraits or a full-scale commercial production, our team brings technical mastery and creative vision.
               </p>
               <div className="grid grid-cols-2 gap-8">
-                <div className="bg-card p-10 rounded-[2.5rem] border border-white/5">
+                <div className="bg-card p-10 rounded-3xl border border-white/5">
                   <p className="text-4xl font-bold text-[#06A77D] mb-2 tracking-tighter">500+</p>
                   <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-[0.3em]">Sessions Booked</p>
                 </div>
-                <div className="bg-card p-10 rounded-[2.5rem] border border-white/5">
+                <div className="bg-card p-10 rounded-3xl border border-white/5">
                   <p className="text-4xl font-bold text-[#06A77D] mb-2 tracking-tighter">10k+</p>
                   <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-[0.3em]">Images Delivered</p>
                 </div>
               </div>
             </div>
-            <div className="relative aspect-[4/5] rounded-[3rem] overflow-hidden shadow-2xl border border-white/5">
+            <div className="relative aspect-[4/5] rounded-[4rem] overflow-hidden shadow-2xl border border-white/5">
               <Image 
                 src={PlaceHolderImages.find(i => i.id === 'photo-portfolio-1')?.imageUrl || ''}
                 alt="Studio Work"
@@ -73,15 +72,15 @@ export default function StudiosPage() {
           <h3 className="font-headline text-4xl font-bold mb-20 text-center text-white">Studio Services</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
             {services.map((service, idx) => (
-              <div key={service.title} className="group bg-card p-12 rounded-[2.5rem] border border-white/5 hover:border-[#06A77D]/30 transition-all duration-500">
-                <div className="w-20 h-20 rounded-[1.5rem] bg-white/5 flex items-center justify-center mb-10 group-hover:bg-[#06A77D] group-hover:text-white transition-all duration-500">
+              <div key={service.title} className="group bg-card p-12 rounded-[3.5rem] border border-white/5 hover:border-[#06A77D]/30 transition-all duration-700">
+                <div className="w-20 h-20 rounded-2xl bg-white/5 flex items-center justify-center mb-10 group-hover:bg-[#06A77D] group-hover:text-white transition-all duration-500">
                   <service.icon className="w-10 h-10" />
                 </div>
                 <h4 className="text-3xl font-headline font-bold mb-6 text-white">{service.title}</h4>
-                <p className="text-white/40 text-lg leading-relaxed mb-10">
+                <p className="text-white/40 text-lg leading-relaxed mb-10 font-medium">
                   {service.desc}
                 </p>
-                <div className="relative aspect-video rounded-[1.5rem] overflow-hidden bg-secondary border border-white/5">
+                <div className="relative aspect-video rounded-3xl overflow-hidden bg-secondary border border-white/5">
                    <Image 
                     src={`https://picsum.photos/seed/${idx + 50}/600/400`}
                     alt={service.title}
@@ -104,15 +103,34 @@ export default function StudiosPage() {
       />
 
       {/* Book Now */}
-      <section className="py-40 bg-card border-t border-white/5">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="font-headline text-4xl md:text-6xl font-bold text-white mb-10 tracking-tight">Ready for your Close-up?</h2>
-          <p className="text-white/40 mb-14 text-xl leading-relaxed">
-            We are currently booking sessions for the upcoming season. Let's capture something unforgettable.
+      <section className="py-40 bg-card relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-[#06A77D]/5 to-transparent pointer-events-none" />
+        <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
+          <span className="text-[#06A77D] font-bold tracking-[0.5em] uppercase text-[10px] mb-8 block">Book a Session</span>
+          <h2 className="font-headline text-4xl md:text-7xl font-bold text-white mb-10 tracking-tight leading-none">Ready for your <br/><span className="italic opacity-50">close-up?</span></h2>
+          <p className="text-white/40 mb-16 text-xl leading-relaxed font-medium">
+            We are currently booking sessions for the upcoming season. Let's capture something unforgettable together.
           </p>
-          <Button size="lg" asChild className="bg-[#06A77D] hover:bg-[#06A77D]/90 text-white rounded-[2rem] px-14 h-20 text-xl font-bold shadow-2xl shadow-[#06A77D]/20">
-            <Link href="/contact">BOOK A SESSION</Link>
-          </Button>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
+            <Button size="lg" asChild className="bg-[#06A77D] hover:bg-[#06A77D]/90 text-white rounded-3xl px-14 h-20 text-xl font-bold shadow-2xl shadow-[#06A77D]/20 group">
+              <Link href="/contact">START PROJECT <ArrowRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" /></Link>
+            </Button>
+            <Button size="lg" variant="outline" asChild className="border-white/10 text-white hover:bg-white/5 h-20 rounded-3xl px-12 font-bold text-xl backdrop-blur-sm transition-all hover:scale-105">
+              <a href="https://wa.link/o0x965" target="_blank" rel="noopener noreferrer">
+                <MessageCircle className="mr-3 w-6 h-6 text-[#25D366]" /> WHATSAPP
+              </a>
+            </Button>
+          </div>
+          <div className="mt-16 flex flex-wrap items-center justify-center gap-10">
+            <a href="tel:+447857369910" className="flex items-center gap-3 text-white/40 hover:text-white transition-colors group">
+              <Phone className="w-5 h-5 text-[#06A77D] group-hover:scale-110 transition-transform" />
+              <span className="font-bold text-sm tracking-widest">+44 7857 369910</span>
+            </a>
+            <a href="mailto:dbinda805@gmail.com" className="flex items-center gap-3 text-white/40 hover:text-white transition-colors group">
+              <Mail className="w-5 h-5 text-[#06A77D] group-hover:scale-110 transition-transform" />
+              <span className="font-bold text-sm tracking-widest">dbinda805@gmail.com</span>
+            </a>
+          </div>
         </div>
       </section>
     </div>

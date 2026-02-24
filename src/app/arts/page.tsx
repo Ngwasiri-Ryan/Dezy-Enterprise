@@ -1,8 +1,7 @@
-
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { PenTool, Shirt, Gift, Sparkles, Hash, ArrowRight } from 'lucide-react';
+import { PenTool, Shirt, Gift, Sparkles, Hash, ArrowRight, MessageCircle, Phone, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Testimonials from '@/components/sections/Testimonials';
@@ -33,7 +32,7 @@ export default function ArtsPage() {
           <h1 className="font-headline text-6xl md:text-8xl font-bold mb-8 tracking-tighter leading-[0.9]">
             DEZY <span className="text-[#FF6B35] italic">ARTS</span>
           </h1>
-          <p className="text-xl md:text-2xl text-white/60 max-w-2xl leading-relaxed">
+          <p className="text-xl md:text-2xl text-white/60 max-w-2xl leading-relaxed font-medium">
             Where craftsmanship meets high-end design. We specialize in bringing digital concepts to the physical world.
           </p>
         </div>
@@ -44,15 +43,15 @@ export default function ArtsPage() {
         <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
             {services.map((service, idx) => (
-              <div key={service.title} className="group bg-card p-12 rounded-[2.5rem] border border-white/5 hover:border-[#FF6B35]/30 transition-all duration-500">
+              <div key={service.title} className="group bg-card p-12 rounded-[3.5rem] border border-white/5 hover:border-[#FF6B35]/30 transition-all duration-700">
                 <div className="w-20 h-20 rounded-2xl bg-white/5 flex items-center justify-center mb-10 group-hover:bg-[#FF6B35] group-hover:text-white transition-all duration-500">
                   <service.icon className="w-10 h-10" />
                 </div>
                 <h3 className="font-headline text-3xl font-bold mb-6 text-white">{service.title}</h3>
-                <p className="text-white/40 text-lg leading-relaxed mb-10">
+                <p className="text-white/40 text-lg leading-relaxed mb-10 font-medium">
                   {service.desc}
                 </p>
-                <div className="relative aspect-video rounded-[1.5rem] overflow-hidden mb-8 bg-secondary border border-white/5">
+                <div className="relative aspect-video rounded-3xl overflow-hidden mb-8 bg-secondary border border-white/5">
                   <Image 
                     src={`https://picsum.photos/seed/${idx + 20}/600/400`}
                     alt={service.title}
@@ -60,7 +59,7 @@ export default function ArtsPage() {
                     className="object-cover opacity-60 group-hover:opacity-100 transition-all duration-1000 grayscale group-hover:grayscale-0 group-hover:scale-105"
                   />
                 </div>
-                <Button variant="link" asChild className="p-0 text-[#FF6B35] font-bold h-auto hover:no-underline group/btn uppercase tracking-[0.2em] text-sm">
+                <Button variant="link" asChild className="p-0 text-[#FF6B35] font-bold h-auto hover:no-underline group/btn uppercase tracking-[0.2em] text-[10px]">
                   <Link href="/contact" className="flex items-center gap-3">GET A QUOTE <ArrowRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-2" /></Link>
                 </Button>
               </div>
@@ -77,16 +76,35 @@ export default function ArtsPage() {
         subtitle="Hear from the brands and individuals who trust our design and print expertise."
       />
 
-      {/* CTA */}
-      <section className="py-32 bg-background border-t border-white/5">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="font-headline text-4xl md:text-6xl font-bold text-white mb-10 tracking-tight">Need Precision Design or Bulk Printing?</h2>
-          <p className="text-white/40 mb-14 text-xl leading-relaxed">
+      {/* Division CTA */}
+      <section className="py-40 bg-background relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-r from-[#FF6B35]/10 to-transparent pointer-events-none" />
+        <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
+          <span className="text-[#FF6B35] font-bold tracking-[0.5em] uppercase text-[10px] mb-8 block">Start a Craft Project</span>
+          <h2 className="font-headline text-4xl md:text-7xl font-bold text-white mb-10 tracking-tight leading-none">Ready to bring your <br/><span className="italic opacity-50">vision to life?</span></h2>
+          <p className="text-white/40 mb-16 text-xl leading-relaxed font-medium">
             From luxury brand identities to large-scale apparel runs, we deliver quality that stands the test of time.
           </p>
-          <Button size="lg" asChild className="bg-[#FF6B35] hover:bg-[#FF6B35]/90 text-white rounded-[2rem] px-14 h-20 text-xl font-bold shadow-2xl shadow-[#FF6B35]/20">
-            <Link href="/contact">START A PROJECT</Link>
-          </Button>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
+            <Button size="lg" asChild className="bg-[#FF6B35] hover:bg-[#FF6B35]/90 text-white rounded-3xl px-14 h-20 text-xl font-bold shadow-2xl shadow-[#FF6B35]/20 group">
+              <Link href="/contact">DISCUSS PROJECT <ArrowRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" /></Link>
+            </Button>
+            <Button size="lg" variant="outline" asChild className="border-white/10 text-white hover:bg-white/5 h-20 rounded-3xl px-12 font-bold text-xl backdrop-blur-sm">
+              <a href="https://wa.link/o0x965" target="_blank" rel="noopener noreferrer">
+                <MessageCircle className="mr-3 w-6 h-6 text-[#25D366]" /> WHATSAPP
+              </a>
+            </Button>
+          </div>
+          <div className="mt-16 flex flex-wrap items-center justify-center gap-10">
+            <a href="tel:+447857369910" className="flex items-center gap-3 text-white/40 hover:text-white transition-colors group">
+              <Phone className="w-5 h-5 text-[#FF6B35] group-hover:scale-110 transition-transform" />
+              <span className="font-bold text-sm tracking-widest">+44 7857 369910</span>
+            </a>
+            <a href="mailto:dbinda805@gmail.com" className="flex items-center gap-3 text-white/40 hover:text-white transition-colors group">
+              <Mail className="w-5 h-5 text-[#FF6B35] group-hover:scale-110 transition-transform" />
+              <span className="font-bold text-sm tracking-widest">dbinda805@gmail.com</span>
+            </a>
+          </div>
         </div>
       </section>
     </div>

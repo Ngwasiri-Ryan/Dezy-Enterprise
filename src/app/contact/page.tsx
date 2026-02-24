@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { Mail, Phone, MapPin, Send, MessageSquare, Plus } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, MessageCircle, Instagram, Facebook, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -25,6 +25,21 @@ export default function ContactPage() {
       description: "We'll get back to you within 24 hours.",
     });
   };
+
+  const socialLinks = [
+    { name: 'Instagram', handle: '@dezyarts', platform: 'Visual Portfolio', href: 'https://instagram.com/dezyarts', color: 'hover:border-[#E1306C]/30 hover:bg-[#E1306C]/5', icon: Instagram },
+    { name: 'Facebook', handle: 'DezyStudios', platform: 'Updates & News', href: 'https://facebook.com/DezyStudios', color: 'hover:border-[#1877F2]/30 hover:bg-[#1877F2]/5', icon: Facebook },
+    { name: 'TikTok', handle: '@dezyarts', platform: 'Behind The Scenes', href: 'https://www.tiktok.com/@dezyarts', color: 'hover:border-white/20 hover:bg-white/5', icon: () => (
+      <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.9-.32-1.98-.23-2.81.33-.85.51-1.44 1.43-1.58 2.41-.05.35-.06.71-.01 1.07.13.98.81 1.86 1.73 2.22.69.29 1.48.33 2.19.1.91-.25 1.71-1 2.04-1.89.2-.5.25-1.05.25-1.58.01-4.24-.01-8.49.02-12.73z"/>
+      </svg>
+    )},
+    { name: 'Threads', handle: '@dezyarts', platform: 'Daily Inspiration', href: 'https://threads.net/@dezyarts', color: 'hover:border-white/20 hover:bg-white/5', icon: () => (
+      <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12.443 2.1c2.193 0 3.737.404 4.885 1.272 1.148.868 1.81 2.21 1.81 3.998v4.612c0 1.25-.446 2.302-1.298 3.09-.852.788-2.035 1.218-3.414 1.218-1.558 0-2.812-.514-3.616-1.464-.804-.95-1.222-2.316-1.222-3.954V8.472c0-1.638.418-3.004 1.222-3.954.804-.95 2.058-1.464 3.616-1.464 1.379 0 2.562.43 3.414 1.218.852.788 1.298 1.84 1.298 3.09V12c0 2.946-1.124 5.254-3.238 6.64-2.114 1.386-4.99 1.954-8.24 1.954-3.25 0-6.126-.568-8.24-1.954-2.114-1.386-3.238-3.694-3.238-6.64v-1.6c0-2.946 1.124-5.254 3.238-6.64C4.302 2.426 7.178 1.858 10.428 1.858c.68 0 1.352.025 2.015.074.053-.01.106-.02.16-.032zm-2.015 16.488c2.902 0 5.432-.507 7.222-1.68 1.79-1.173 2.724-3.078 2.724-5.558v-4.612c0-1.424-.51-2.484-1.358-3.126-.848-.642-1.764-.972-3.466-.972-1.272 0-2.226.418-2.822 1.122-.596.704-.91 1.758-.91 3.11v2.4c0 1.352.314 2.406.91 3.11.596.704 1.55 1.122 2.822 1.122 1.07 0 1.922-.32 2.502-.924.58-.604.898-1.456.898-2.438V9.3c0-.982-.318-1.834-.898-2.438-.58-.604-1.432-.924-2.502-.924-1.272 0-2.226.418-2.822 1.122-.596.704-.91 1.758-.91 3.11V12c0 2.48 1.234 4.385 3.024 5.558 1.79 1.173 4.32 1.68 7.222 1.68z"/>
+      </svg>
+    )},
+  ];
 
   const faqs = [
     {
@@ -53,20 +68,20 @@ export default function ContactPage() {
         <header className="mb-24 text-center">
           <span className="text-accent font-bold tracking-[0.5em] uppercase text-[10px] mb-6 block">Get In Touch</span>
           <h1 className="font-headline text-6xl md:text-8xl font-bold mb-10 text-white tracking-tighter leading-none">LET'S START <br/>THE JOURNEY</h1>
-          <p className="text-xl md:text-2xl text-white/40 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-xl md:text-2xl text-white/40 max-w-2xl mx-auto leading-relaxed font-medium">
             Have a project that needs a sophisticated touch? We'd love to hear about it.
           </p>
         </header>
 
-        {/* FAQ Section - Following Style Guide */}
+        {/* FAQ Section */}
         <section className="mb-40 max-w-[900px] mx-auto">
           <div className="text-center mb-16">
             <span className="text-accent font-bold tracking-[0.15em] uppercase text-[10px] mb-4 block">FAQ</span>
             <h2 className="font-headline text-4xl md:text-5xl font-bold text-white mb-4">Questions & Answers</h2>
-            <p className="text-white/40 text-lg">Everything you need to know about working with Dezy Enterprise</p>
+            <p className="text-white/40 text-lg font-medium">Everything you need to know about working with Dezy Enterprise</p>
           </div>
 
-          <Accordion type="single" collapsible className="w-full bg-card rounded-[1.5rem] border border-white/5 overflow-hidden shadow-2xl">
+          <Accordion type="single" collapsible className="w-full bg-card rounded-[2.5rem] border border-white/5 overflow-hidden shadow-2xl">
             {faqs.map((faq, index) => (
               <AccordionItem 
                 key={index} 
@@ -76,15 +91,17 @@ export default function ContactPage() {
                   "hover:bg-white/[0.02] transition-colors"
                 )}
               >
-                <AccordionTrigger className="px-8 py-7 hover:no-underline group [&[data-state=open]>div>svg]:rotate-45">
+                <AccordionTrigger className="px-8 py-8 hover:no-underline group">
                   <div className="flex items-center justify-between w-full pr-8">
-                    <span className="font-headline text-xl font-semibold text-white group-hover:text-accent transition-colors text-left">
+                    <span className="font-headline text-xl font-bold text-white group-hover:text-accent transition-colors text-left leading-snug">
                       {faq.question}
                     </span>
-                    <Plus className="w-6 h-6 text-accent shrink-0 transition-transform duration-300 ease-out" />
+                    <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center group-data-[state=open]:rotate-45 transition-transform duration-500 border border-white/5">
+                      <span className="text-2xl font-light text-accent">+</span>
+                    </div>
                   </div>
                 </AccordionTrigger>
-                <AccordionContent className="px-8 pb-10 pt-2 text-white/60 text-lg leading-relaxed border-l-4 border-accent">
+                <AccordionContent className="px-8 pb-10 pt-2 text-white/60 text-lg leading-relaxed border-l-4 border-accent ml-8 mr-8 bg-white/[0.01] rounded-xl mb-4">
                   {faq.answer}
                 </AccordionContent>
               </AccordionItem>
@@ -94,23 +111,23 @@ export default function ContactPage() {
 
         <div className="grid lg:grid-cols-2 gap-24">
           {/* Form */}
-          <div className="bg-card p-10 md:p-16 rounded-[3rem] border border-white/5 shadow-2xl relative overflow-hidden h-fit">
+          <div className="bg-card p-10 md:p-16 rounded-[4rem] border border-white/5 shadow-2xl relative overflow-hidden h-fit">
             <div className="absolute top-0 right-0 w-32 h-32 bg-accent/5 blur-3xl pointer-events-none" />
             <form onSubmit={handleSubmit} className="space-y-10 relative z-10">
               <div className="grid md:grid-cols-2 gap-10">
-                <div className="space-y-3">
+                <div className="space-y-4">
                   <Label htmlFor="name" className="text-white/60 font-bold uppercase tracking-widest text-[10px]">Full Name</Label>
-                  <Input id="name" placeholder="Derrick Binda" required className="h-16 bg-white/5 border-white/10 text-white rounded-[1.5rem] focus:border-accent transition-all placeholder:text-white/20" />
+                  <Input id="name" placeholder="Derrick Binda" required className="h-16 bg-white/5 border-white/10 text-white rounded-2xl focus:border-accent transition-all placeholder:text-white/20" />
                 </div>
-                <div className="space-y-3">
+                <div className="space-y-4">
                   <Label htmlFor="email" className="text-white/60 font-bold uppercase tracking-widest text-[10px]">Email Address</Label>
-                  <Input id="email" type="email" placeholder="derrick@dezy.com" required className="h-16 bg-white/5 border-white/10 text-white rounded-[1.5rem] focus:border-accent transition-all placeholder:text-white/20" />
+                  <Input id="email" type="email" placeholder="derrick@dezy.com" required className="h-16 bg-white/5 border-white/10 text-white rounded-2xl focus:border-accent transition-all placeholder:text-white/20" />
                 </div>
               </div>
 
-              <div className="space-y-3">
+              <div className="space-y-4">
                 <Label htmlFor="service" className="text-white/60 font-bold uppercase tracking-widest text-[10px]">Interested Division</Label>
-                <select id="service" className="w-full h-16 bg-white/5 border border-white/10 text-white rounded-[1.5rem] px-6 text-sm focus:border-accent outline-none appearance-none transition-all">
+                <select id="service" className="w-full h-16 bg-white/5 border border-white/10 text-white rounded-2xl px-6 text-sm focus:border-accent outline-none appearance-none transition-all cursor-pointer">
                   <option value="" className="bg-card">Select a division</option>
                   <option value="arts" className="bg-card">Dezy Arts (Design & Print)</option>
                   <option value="studios" className="bg-card">Dezy Studios (Photo & Video)</option>
@@ -118,61 +135,108 @@ export default function ContactPage() {
                 </select>
               </div>
 
-              <div className="space-y-3">
+              <div className="space-y-4">
                 <Label htmlFor="message" className="text-white/60 font-bold uppercase tracking-widest text-[10px]">Your Vision</Label>
-                <Textarea id="message" placeholder="Tell us about the remarkable project you have in mind..." className="min-h-[200px] bg-white/5 border-white/10 text-white rounded-[1.5rem] p-6 focus:border-accent transition-all placeholder:text-white/20" required />
+                <Textarea id="message" placeholder="Tell us about the remarkable project you have in mind..." className="min-h-[200px] bg-white/5 border-white/10 text-white rounded-2xl p-6 focus:border-accent transition-all placeholder:text-white/20" required />
               </div>
 
-              <Button type="submit" className="w-full h-20 rounded-[2rem] bg-white text-black hover:bg-white/90 text-xl font-bold shadow-2xl hover:scale-[1.02] transition-all">
+              <Button type="submit" className="w-full h-20 rounded-[2.5rem] bg-white text-black hover:bg-white/90 text-xl font-bold shadow-2xl hover:scale-[1.02] transition-all">
                 SEND MESSAGE <Send className="ml-3 w-6 h-6" />
               </Button>
             </form>
           </div>
 
-          {/* Contact Info */}
-          <div className="flex flex-col gap-16">
-            <div className="grid gap-12">
-              <div className="flex gap-8 items-start group">
-                <div className="w-16 h-16 rounded-[1.2rem] bg-white/5 flex items-center justify-center shrink-0 border border-white/5 transition-all group-hover:scale-110 group-hover:border-accent/30">
-                  <Mail className="w-7 h-7 text-accent" />
-                </div>
-                <div>
-                  <h4 className="text-[10px] font-bold uppercase tracking-[0.4em] text-white/20 mb-3">Email Us</h4>
-                  <a href="mailto:dbinda805@gmail.com" className="text-white font-bold text-2xl hover:text-accent transition-colors block">dbinda805@gmail.com</a>
-                  <p className="text-white/40 mt-2 text-base leading-relaxed">Our creative directors are ready to assist you.</p>
-                </div>
-              </div>
+          {/* Contact Info Column */}
+          <div className="flex flex-col gap-12">
+            <div>
+              <h2 className="font-headline text-3xl font-bold text-white mb-10">Contact Methods</h2>
+              <div className="space-y-6">
+                {/* WhatsApp Priority Card */}
+                <a href="https://wa.link/o0x965" target="_blank" rel="noopener noreferrer" className="group block bg-[#25D366]/5 border border-[#25D366]/20 p-8 rounded-3xl hover:bg-[#25D366]/10 transition-all duration-300">
+                  <div className="flex items-start justify-between">
+                    <div className="flex gap-6">
+                      <div className="w-16 h-16 rounded-2xl bg-[#25D366] flex items-center justify-center shrink-0 shadow-lg shadow-[#25D366]/20">
+                        <MessageCircle className="w-8 h-8 text-white" />
+                      </div>
+                      <div>
+                        <h4 className="text-white font-bold text-2xl mb-1">WhatsApp</h4>
+                        <p className="text-white/50 text-base font-medium">Fastest way to reach us</p>
+                      </div>
+                    </div>
+                    <Button className="bg-[#25D366] hover:bg-[#1FAF58] text-white rounded-xl px-6 h-12 font-bold group-hover:scale-105 transition-transform">
+                      START CHAT
+                    </Button>
+                  </div>
+                </a>
 
-              <div className="flex gap-8 items-start group">
-                <div className="w-16 h-16 rounded-[1.2rem] bg-white/5 flex items-center justify-center shrink-0 border border-white/5 transition-all group-hover:scale-110 group-hover:border-[#06A77D]/30">
-                  <MessageSquare className="w-7 h-7 text-[#06A77D]" />
-                </div>
-                <div>
-                  <h4 className="text-[10px] font-bold uppercase tracking-[0.4em] text-white/20 mb-3">WhatsApp</h4>
-                  <a href="https://wa.me/237671422712" className="text-white font-bold text-2xl hover:text-[#06A77D] transition-colors block">+237 671 42 27 12</a>
-                  <p className="text-white/40 mt-2 text-base leading-relaxed">Direct message for immediate creative inquiries.</p>
-                </div>
-              </div>
+                {/* Phone Card */}
+                <a href="tel:+447857369910" className="group block bg-white/5 border border-white/10 p-8 rounded-3xl hover:bg-white/10 transition-all duration-300">
+                  <div className="flex items-center gap-6">
+                    <div className="w-16 h-16 rounded-2xl bg-accent/20 flex items-center justify-center shrink-0 border border-accent/20">
+                      <Phone className="w-8 h-8 text-accent" />
+                    </div>
+                    <div>
+                      <h4 className="text-white font-bold text-2xl mb-1">+44 7857 369910</h4>
+                      <p className="text-white/40 text-base font-medium">Available Mon-Fri, 9am-6pm GMT</p>
+                    </div>
+                  </div>
+                </a>
 
-              <div className="flex gap-8 items-start group">
-                <div className="w-16 h-16 rounded-[1.2rem] bg-white/5 flex items-center justify-center shrink-0 border border-white/5 transition-all group-hover:scale-110 group-hover:border-white/20">
-                  <MapPin className="w-7 h-7 text-white" />
-                </div>
-                <div>
-                  <h4 className="text-[10px] font-bold uppercase tracking-[0.4em] text-white/20 mb-3">Location</h4>
-                  <p className="text-white font-bold text-2xl">Derby, United Kingdom</p>
-                  <p className="text-white/40 mt-2 text-base leading-relaxed">Operating internationally from the heart of the UK.</p>
-                </div>
+                {/* Email Card */}
+                <a href="mailto:dbinda805@gmail.com" className="group block bg-white/5 border border-white/10 p-8 rounded-3xl hover:bg-white/10 transition-all duration-300">
+                  <div className="flex items-center gap-6">
+                    <div className="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center shrink-0 border border-white/10">
+                      <Mail className="w-8 h-8 text-white/60" />
+                    </div>
+                    <div>
+                      <h4 className="text-white font-bold text-2xl mb-1">dbinda805@gmail.com</h4>
+                      <p className="text-white/40 text-base font-medium">We reply within 24 hours</p>
+                    </div>
+                  </div>
+                </a>
               </div>
             </div>
 
-            {/* Map Placeholder */}
-            <div className="mt-8 h-[300px] bg-card rounded-[3rem] relative overflow-hidden border border-white/5 group">
-              <div className="absolute inset-0 bg-accent/5 flex items-center justify-center flex-col p-10 text-center transition-all group-hover:bg-accent/10">
-                 <MapPin className="w-12 h-12 text-accent mb-6 animate-bounce" />
-                 <p className="font-bold text-xl text-white mb-2 tracking-tight">Creative Hub: Derby</p>
-                 <p className="text-[9px] text-white/40 uppercase tracking-[0.3em] font-bold">United Kingdom Headquarters</p>
+            <div>
+              <h3 className="font-headline text-2xl font-bold text-white mb-8">Follow Our Work</h3>
+              <div className="grid gap-4">
+                {socialLinks.map((link, idx) => (
+                  <a 
+                    key={idx} 
+                    href={link.href} 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className={cn(
+                      "flex items-center justify-between h-20 px-8 rounded-2xl border border-white/10 transition-all duration-300 group",
+                      link.color
+                    )}
+                  >
+                    <div className="flex items-center gap-5">
+                      <link.icon className="w-6 h-6 text-white/40 group-hover:text-white transition-colors" />
+                      <div>
+                        <p className="text-white font-bold text-lg leading-none mb-1">{link.name}</p>
+                        <p className="text-white/30 text-xs font-medium uppercase tracking-widest">{link.handle} • {link.platform}</p>
+                      </div>
+                    </div>
+                    <ArrowRight className="w-5 h-5 text-white/20 group-hover:text-white transition-all transform group-hover:translate-x-2" />
+                  </a>
+                ))}
               </div>
+            </div>
+
+            <div className="bg-card rounded-[3rem] p-10 border border-white/5 relative overflow-hidden group">
+              <div className="relative z-10 flex items-start gap-6">
+                <div className="w-14 h-14 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center shrink-0">
+                  <MapPin className="w-7 h-7 text-accent" />
+                </div>
+                <div>
+                  <h4 className="text-white font-bold text-2xl mb-2">Derby, United Kingdom</h4>
+                  <p className="text-white/40 text-base leading-relaxed font-medium">
+                    Operating internationally from our UK headquarters. Available for global travel and remote design sessions.
+                  </p>
+                </div>
+              </div>
+              <div className="absolute top-0 right-0 w-32 h-32 bg-accent/5 blur-3xl rounded-full" />
             </div>
           </div>
         </div>
