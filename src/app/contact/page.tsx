@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from 'react';
@@ -21,94 +20,96 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="py-20 bg-background">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        <header className="mb-20 text-center lg:text-left">
-          <h1 className="font-headline text-5xl font-bold mb-6">Let's Start a Conversation</h1>
-          <p className="text-xl text-muted-foreground max-w-2xl">
-            Have a project in mind? We'd love to hear about it. Drop us a message or use one of our direct contact methods below.
+    <div className="py-32 bg-background min-h-screen">
+      <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
+        <header className="mb-32 text-center lg:text-left">
+          <span className="text-accent font-bold tracking-[0.5em] uppercase text-[10px] mb-6 block">Get In Touch</span>
+          <h1 className="font-headline text-6xl md:text-8xl font-bold mb-10 text-white tracking-tighter leading-none">LET'S START <br/>THE JOURNEY</h1>
+          <p className="text-xl md:text-2xl text-white/40 max-w-2xl leading-relaxed">
+            Have a project that needs a sophisticated touch? We'd love to hear about it.
           </p>
         </header>
 
-        <div className="grid lg:grid-cols-2 gap-16">
+        <div className="grid lg:grid-cols-2 gap-24">
           {/* Form */}
-          <div className="bg-white p-8 md:p-12 rounded-[2.5rem] shadow-xl border border-border/50">
-            <form onSubmit={handleSubmit} className="space-y-8">
-              <div className="grid md:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <Label htmlFor="name">Full Name</Label>
-                  <Input id="name" placeholder="John Doe" required className="h-12 bg-secondary/30 border-none rounded-xl" />
+          <div className="bg-card p-10 md:p-16 rounded-[3rem] border border-white/5 shadow-2xl relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-accent/5 blur-3xl pointer-events-none" />
+            <form onSubmit={handleSubmit} className="space-y-10 relative z-10">
+              <div className="grid md:grid-cols-2 gap-10">
+                <div className="space-y-3">
+                  <Label htmlFor="name" className="text-white/60 font-bold uppercase tracking-widest text-[10px]">Full Name</Label>
+                  <Input id="name" placeholder="Derrick Binda" required className="h-16 bg-white/5 border-white/10 text-white rounded-[1.5rem] focus:border-accent transition-all placeholder:text-white/20" />
                 </div>
-                <div className="space-y-2">
-                  <Label htmlFor="email">Email Address</Label>
-                  <Input id="email" type="email" placeholder="john@example.com" required className="h-12 bg-secondary/30 border-none rounded-xl" />
+                <div className="space-y-3">
+                  <Label htmlFor="email" className="text-white/60 font-bold uppercase tracking-widest text-[10px]">Email Address</Label>
+                  <Input id="email" type="email" placeholder="derrick@dezy.com" required className="h-16 bg-white/5 border-white/10 text-white rounded-[1.5rem] focus:border-accent transition-all placeholder:text-white/20" />
                 </div>
               </div>
 
-              <div className="space-y-2">
-                <Label htmlFor="service">Interested Service</Label>
-                <select id="service" className="w-full h-12 bg-secondary/30 border-none rounded-xl px-4 text-sm focus:ring-2 focus:ring-accent outline-none">
-                  <option value="">Select a service</option>
-                  <option value="arts">Dezy Arts (Design & Print)</option>
-                  <option value="studios">Dezy Studios (Photo & Video)</option>
-                  <option value="both">Both / General Inquiry</option>
+              <div className="space-y-3">
+                <Label htmlFor="service" className="text-white/60 font-bold uppercase tracking-widest text-[10px]">Interested Division</Label>
+                <select id="service" className="w-full h-16 bg-white/5 border border-white/10 text-white rounded-[1.5rem] px-6 text-sm focus:border-accent outline-none appearance-none transition-all">
+                  <option value="" className="bg-card">Select a division</option>
+                  <option value="arts" className="bg-card">Dezy Arts (Design & Print)</option>
+                  <option value="studios" className="bg-card">Dezy Studios (Photo & Video)</option>
+                  <option value="both" className="bg-card">Collaborative Project</option>
                 </select>
               </div>
 
-              <div className="space-y-2">
-                <Label htmlFor="message">Your Message</Label>
-                <Textarea id="message" placeholder="Tell us about your project..." className="min-h-[150px] bg-secondary/30 border-none rounded-xl p-4" required />
+              <div className="space-y-3">
+                <Label htmlFor="message" className="text-white/60 font-bold uppercase tracking-widest text-[10px]">Your Vision</Label>
+                <Textarea id="message" placeholder="Tell us about the remarkable project you have in mind..." className="min-h-[200px] bg-white/5 border-white/10 text-white rounded-[1.5rem] p-6 focus:border-accent transition-all placeholder:text-white/20" required />
               </div>
 
-              <Button type="submit" className="w-full h-14 rounded-xl bg-accent hover:bg-accent/90 text-lg font-bold shadow-lg shadow-accent/20">
-                Send Message <Send className="ml-2 w-5 h-5" />
+              <Button type="submit" className="w-full h-20 rounded-[2rem] bg-white text-black hover:bg-white/90 text-xl font-bold shadow-2xl hover:scale-[1.02] transition-all">
+                SEND MESSAGE <Send className="ml-3 w-6 h-6" />
               </Button>
             </form>
           </div>
 
           {/* Contact Info */}
-          <div className="flex flex-col gap-10">
-            <div className="grid gap-8">
-              <div className="flex gap-6 items-start">
-                <div className="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center shrink-0 shadow-lg">
-                  <Mail className="w-6 h-6 text-white" />
+          <div className="flex flex-col gap-16 py-10">
+            <div className="grid gap-16">
+              <div className="flex gap-8 items-start">
+                <div className="w-20 h-20 rounded-[1.5rem] bg-white/5 flex items-center justify-center shrink-0 border border-white/5 transition-transform hover:scale-110">
+                  <Mail className="w-8 h-8 text-accent" />
                 </div>
                 <div>
-                  <h4 className="text-xl font-bold mb-1">Email Us</h4>
-                  <p className="text-muted-foreground mb-2">Our team is ready to assist you via email.</p>
-                  <a href="mailto:dbinda805@gmail.com" className="text-accent font-bold text-lg hover:underline">dbinda805@gmail.com</a>
+                  <h4 className="text-[10px] font-bold uppercase tracking-[0.4em] text-muted-foreground mb-3">Email Us</h4>
+                  <a href="mailto:dbinda805@gmail.com" className="text-white font-bold text-3xl hover:text-accent transition-colors block">dbinda805@gmail.com</a>
+                  <p className="text-white/40 mt-3 text-lg font-medium leading-relaxed">Our creative directors are ready to assist you.</p>
                 </div>
               </div>
 
-              <div className="flex gap-6 items-start">
-                <div className="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center shrink-0 shadow-lg">
-                  <MessageSquare className="w-6 h-6 text-white" />
+              <div className="flex gap-8 items-start">
+                <div className="w-20 h-20 rounded-[1.5rem] bg-white/5 flex items-center justify-center shrink-0 border border-white/5 transition-transform hover:scale-110">
+                  <MessageSquare className="w-8 h-8 text-[#06A77D]" />
                 </div>
                 <div>
-                  <h4 className="text-xl font-bold mb-1">WhatsApp Chat</h4>
-                  <p className="text-muted-foreground mb-2">Prefer instant messaging? Chat with us directly.</p>
-                  <a href="https://wa.me/237671422712" className="text-accent font-bold text-lg hover:underline">+237 671 42 27 12</a>
+                  <h4 className="text-[10px] font-bold uppercase tracking-[0.4em] text-muted-foreground mb-3">WhatsApp</h4>
+                  <a href="https://wa.me/237671422712" className="text-white font-bold text-3xl hover:text-[#06A77D] transition-colors block">+237 671 42 27 12</a>
+                  <p className="text-white/40 mt-3 text-lg font-medium leading-relaxed">Direct message for immediate creative inquiries.</p>
                 </div>
               </div>
 
-              <div className="flex gap-6 items-start">
-                <div className="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center shrink-0 shadow-lg">
-                  <MapPin className="w-6 h-6 text-white" />
+              <div className="flex gap-8 items-start">
+                <div className="w-20 h-20 rounded-[1.5rem] bg-white/5 flex items-center justify-center shrink-0 border border-white/5 transition-transform hover:scale-110">
+                  <MapPin className="w-8 h-8 text-white" />
                 </div>
                 <div>
-                  <h4 className="text-xl font-bold mb-1">Visit Us</h4>
-                  <p className="text-muted-foreground mb-2">Our creative hub is located in the heart of Derby.</p>
-                  <p className="text-foreground font-bold text-lg">Derby, United Kingdom</p>
+                  <h4 className="text-[10px] font-bold uppercase tracking-[0.4em] text-muted-foreground mb-3">Location</h4>
+                  <p className="text-white font-bold text-3xl">Derby, United Kingdom</p>
+                  <p className="text-white/40 mt-3 text-lg font-medium leading-relaxed">Operating internationally from the heart of the UK.</p>
                 </div>
               </div>
             </div>
 
             {/* Map Placeholder */}
-            <div className="mt-auto h-[300px] bg-secondary rounded-[2.5rem] relative overflow-hidden border">
-              <div className="absolute inset-0 bg-primary/5 flex items-center justify-center flex-col p-10 text-center">
-                 <MapPin className="w-12 h-12 text-accent mb-4 opacity-50" />
-                 <p className="font-bold text-lg">Interactive Map Coming Soon</p>
-                 <p className="text-sm text-muted-foreground">Derby, UK Headquarters</p>
+            <div className="mt-auto h-[350px] bg-card rounded-[3.5rem] relative overflow-hidden border border-white/5 group">
+              <div className="absolute inset-0 bg-primary/5 flex items-center justify-center flex-col p-10 text-center transition-all group-hover:bg-primary/10">
+                 <MapPin className="w-16 h-16 text-accent mb-6 animate-bounce" />
+                 <p className="font-bold text-2xl text-white mb-2">Creative Hub: Derby</p>
+                 <p className="text-sm text-white/40 uppercase tracking-[0.3em]">United Kingdom Headquarters</p>
               </div>
             </div>
           </div>

@@ -1,4 +1,3 @@
-
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -18,73 +17,74 @@ export default function StudiosPage() {
   return (
     <div className="bg-background">
       {/* Hero */}
-      <section className="relative h-[60vh] flex items-center overflow-hidden">
+      <section className="relative h-[80vh] flex items-center overflow-hidden">
         <Image 
           src={PlaceHolderImages.find(i => i.id === 'studios-hero')?.imageUrl || ''}
           alt="Dezy Studios Hero"
           fill
-          className="object-cover"
+          className="object-cover grayscale"
           priority
-          data-ai-hint="photography studio"
         />
-        <div className="absolute inset-0 bg-primary/60 backdrop-blur-[2px]" />
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10 text-white text-center w-full">
-          <span className="text-accent font-bold tracking-[0.2em] uppercase text-sm mb-4 block">Division: Visual Media & Production</span>
-          <h1 className="font-headline text-5xl md:text-7xl font-bold mb-6">Dezy Studios</h1>
-          <p className="text-xl text-white/80 max-w-2xl mx-auto">
-            Capturing the essence of your story through high-end photography and cinematic video production.
+        <div className="absolute inset-0 bg-black/80 backdrop-blur-[2px]" />
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-12 relative z-10 text-white text-center w-full">
+          <span className="text-[#06A77D] font-bold tracking-[0.5em] uppercase text-[10px] mb-6 block">Division: Visual Media & Production</span>
+          <h1 className="font-headline text-6xl md:text-8xl font-bold mb-8 tracking-tighter leading-[0.9]">
+            DEZY <span className="text-[#06A77D] italic">STUDIOS</span>
+          </h1>
+          <p className="text-xl md:text-2xl text-white/60 max-w-2xl mx-auto leading-relaxed">
+            Cinematic visuals that capture the essence of your story. High-end production for the modern age.
           </p>
         </div>
       </section>
 
       {/* Showcase Section */}
-      <section className="py-24">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-24">
+      <section className="py-32">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center mb-32">
             <div>
-              <h2 className="font-headline text-4xl font-bold mb-6">World-Class Visuals</h2>
-              <p className="text-lg text-muted-foreground mb-8">
-                At Dezy Studios, we don't just point and shoot. We curate moods, direct emotions, and craft visual narratives that resonate. Whether you need professional portraits or a full-scale commercial production, our team brings technical mastery and creative vision.
+              <span className="text-[#06A77D] font-bold tracking-[0.4em] uppercase text-[10px] mb-6 block">Visionary Production</span>
+              <h2 className="font-headline text-5xl md:text-6xl font-bold text-white mb-10 leading-[1.1]">The Art of <br/>Visual Narrative</h2>
+              <p className="text-xl text-white/40 mb-12 leading-relaxed">
+                At Dezy Studios, we curate moods and craft visual narratives that resonate. Whether you need professional portraits or a full-scale commercial production, our team brings technical mastery and creative vision.
               </p>
-              <div className="grid grid-cols-2 gap-6">
-                <div className="bg-white p-6 rounded-2xl shadow-sm border">
-                  <p className="text-3xl font-bold text-accent mb-1">500+</p>
-                  <p className="text-sm text-muted-foreground font-medium uppercase tracking-widest">Sessions Booked</p>
+              <div className="grid grid-cols-2 gap-8">
+                <div className="bg-card p-10 rounded-[2.5rem] border border-white/5">
+                  <p className="text-4xl font-bold text-[#06A77D] mb-2 tracking-tighter">500+</p>
+                  <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-[0.3em]">Sessions Booked</p>
                 </div>
-                <div className="bg-white p-6 rounded-2xl shadow-sm border">
-                  <p className="text-3xl font-bold text-accent mb-1">10k+</p>
-                  <p className="text-sm text-muted-foreground font-medium uppercase tracking-widest">Images Delivered</p>
+                <div className="bg-card p-10 rounded-[2.5rem] border border-white/5">
+                  <p className="text-4xl font-bold text-[#06A77D] mb-2 tracking-tighter">10k+</p>
+                  <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-[0.3em]">Images Delivered</p>
                 </div>
               </div>
             </div>
-            <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl">
+            <div className="relative aspect-[4/5] rounded-[3rem] overflow-hidden shadow-2xl border border-white/5">
               <Image 
                 src={PlaceHolderImages.find(i => i.id === 'photo-portfolio-1')?.imageUrl || ''}
                 alt="Studio Work"
                 fill
-                className="object-cover"
+                className="object-cover grayscale hover:grayscale-0 transition-all duration-1000"
               />
             </div>
           </div>
 
-          <h3 className="font-headline text-3xl font-bold mb-12 text-center">Studio Services</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <h3 className="font-headline text-4xl font-bold mb-20 text-center text-white">Studio Services</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
             {services.map((service, idx) => (
-              <div key={service.title} className="group bg-white p-10 rounded-3xl shadow-sm border border-border/50 hover:shadow-xl transition-all">
-                <div className="w-14 h-14 rounded-full bg-accent/10 flex items-center justify-center mb-6 group-hover:bg-accent group-hover:text-white transition-colors">
-                  <service.icon className="w-6 h-6" />
+              <div key={service.title} className="group bg-card p-12 rounded-[2.5rem] border border-white/5 hover:border-[#06A77D]/30 transition-all duration-500">
+                <div className="w-20 h-20 rounded-[1.5rem] bg-white/5 flex items-center justify-center mb-10 group-hover:bg-[#06A77D] group-hover:text-white transition-all duration-500">
+                  <service.icon className="w-10 h-10" />
                 </div>
-                <h4 className="text-xl font-bold mb-3">{service.title}</h4>
-                <p className="text-muted-foreground mb-6">
+                <h4 className="text-3xl font-headline font-bold mb-6 text-white">{service.title}</h4>
+                <p className="text-white/40 text-lg leading-relaxed mb-10">
                   {service.desc}
                 </p>
-                <div className="relative aspect-video rounded-xl overflow-hidden bg-secondary">
+                <div className="relative aspect-video rounded-[1.5rem] overflow-hidden bg-secondary border border-white/5">
                    <Image 
                     src={`https://picsum.photos/seed/${idx + 50}/600/400`}
                     alt={service.title}
                     fill
-                    className="object-cover opacity-80 group-hover:opacity-100 transition-opacity"
-                    data-ai-hint={service.hint}
+                    className="object-cover opacity-60 group-hover:opacity-100 transition-all duration-1000 grayscale group-hover:grayscale-0 group-hover:scale-105"
                   />
                 </div>
               </div>
@@ -94,14 +94,14 @@ export default function StudiosPage() {
       </section>
 
       {/* Book Now */}
-      <section className="py-24 bg-white border-t">
+      <section className="py-40 bg-card border-t border-white/5">
         <div className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="font-headline text-3xl md:text-4xl font-bold mb-8">Ready for your close-up?</h2>
-          <p className="text-muted-foreground mb-10 text-lg">
-            We are currently booking sessions for next month. Secure your date now.
+          <h2 className="font-headline text-4xl md:text-6xl font-bold text-white mb-10 tracking-tight">Ready for your Close-up?</h2>
+          <p className="text-white/40 mb-14 text-xl leading-relaxed">
+            We are currently booking sessions for the upcoming season. Let's capture something unforgettable.
           </p>
-          <Button size="lg" asChild className="bg-primary hover:bg-accent text-white rounded-full px-10 h-14">
-            <Link href="/contact">Book A Session</Link>
+          <Button size="lg" asChild className="bg-[#06A77D] hover:bg-[#06A77D]/90 text-white rounded-[2rem] px-14 h-20 text-xl font-bold shadow-2xl shadow-[#06A77D]/20">
+            <Link href="/contact">BOOK A SESSION</Link>
           </Button>
         </div>
       </section>
