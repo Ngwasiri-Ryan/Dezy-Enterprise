@@ -1,9 +1,11 @@
+
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Camera, Video, Clapperboard, MonitorPlay, Users, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import Testimonials from '@/components/sections/Testimonials';
 
 export default function StudiosPage() {
   const services = [
@@ -92,6 +94,14 @@ export default function StudiosPage() {
           </div>
         </div>
       </section>
+
+      {/* Testimonials */}
+      <Testimonials 
+        category="Studios" 
+        layout="carousel"
+        title="Cinematic Social Proof"
+        subtitle="Visual stories from the brands and individuals captured by Dezy Studios."
+      />
 
       {/* Book Now */}
       <section className="py-40 bg-card border-t border-white/5">

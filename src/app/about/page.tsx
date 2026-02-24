@@ -1,9 +1,11 @@
+
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Target, Heart, Zap, Award, Globe, Sparkles, Milestone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import Testimonials from '@/components/sections/Testimonials';
 
 export default function AboutPage() {
   const values = [
@@ -105,6 +107,13 @@ export default function AboutPage() {
              ))}
           </div>
         </section>
+
+        {/* Testimonials Grid */}
+        <Testimonials 
+          layout="grid" 
+          title="What Our Clients Say" 
+          subtitle="Real stories from our global community of creators and luxury brands." 
+        />
 
         {/* CTA */}
         <section className="text-center py-20 border-t border-white/5">

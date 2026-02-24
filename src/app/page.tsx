@@ -1,10 +1,12 @@
+
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, Sparkles, Camera, MousePointer2 } from 'lucide-react';
+import { ArrowRight, Sparkles, Camera } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { cn } from '@/lib/utils';
+import Testimonials from '@/components/sections/Testimonials';
 
 export default function Home() {
   const featuredWorks = [
@@ -17,7 +19,7 @@ export default function Home() {
   return (
     <div className="relative overflow-hidden bg-background">
       {/* Global Grain Overlay */}
-      <div className="fixed inset-0 z-[100] bg-grain" />
+      <div className="fixed inset-0 z-[100] bg-grain pointer-events-none" />
 
       {/* Hero Section */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden">
@@ -146,6 +148,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Testimonials */}
+      <Testimonials layout="carousel" />
 
       {/* Modern CTA */}
       <section className="py-40">

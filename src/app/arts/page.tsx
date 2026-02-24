@@ -1,9 +1,11 @@
+
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { PenTool, Shirt, Gift, Sparkles, Hash, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import Testimonials from '@/components/sections/Testimonials';
 
 export default function ArtsPage() {
   const services = [
@@ -66,6 +68,14 @@ export default function ArtsPage() {
           </div>
         </div>
       </section>
+
+      {/* Testimonials */}
+      <Testimonials 
+        category="Arts" 
+        layout="carousel"
+        title="Artisanal Excellence"
+        subtitle="Hear from the brands and individuals who trust our design and print expertise."
+      />
 
       {/* CTA */}
       <section className="py-32 bg-background border-t border-white/5">
