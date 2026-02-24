@@ -16,7 +16,8 @@ import {
   Clock,
   Layers,
   Rocket,
-  Search
+  Search,
+  MessageCircle
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -100,7 +101,7 @@ export default function WebDevelopmentPage() {
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
             <Button size="lg" asChild className="bg-[#06A77D] hover:bg-[#06A77D]/90 text-white rounded-2xl px-12 h-16 font-bold text-lg shadow-2xl shadow-[#06A77D]/20">
-              <Link href="/portfolio?filter=Web">VIEW PORTFOLIO</Link>
+              <Link href="/portfolio">VIEW PORTFOLIO</Link>
             </Button>
             <Button size="lg" variant="outline" asChild className="border-white/10 text-white hover:bg-white/5 h-16 rounded-2xl px-12 font-bold text-lg backdrop-blur-sm">
               <Link href="/contact">START A PROJECT</Link>
@@ -186,7 +187,7 @@ export default function WebDevelopmentPage() {
               <h2 className="font-headline text-5xl font-bold text-white">Featured Projects</h2>
             </div>
             <Button variant="link" asChild className="text-[#06A77D] p-0 font-bold h-auto hover:no-underline group text-[10px] uppercase tracking-[0.4em]">
-              <Link href="/portfolio?filter=Web" className="flex items-center gap-3">ALL WEB PROJECTS <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-2" /></Link>
+              <Link href="/portfolio" className="flex items-center gap-3">ALL WEB PROJECTS <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-2" /></Link>
             </Button>
           </header>
           <div className="grid md:grid-cols-2 gap-12">
