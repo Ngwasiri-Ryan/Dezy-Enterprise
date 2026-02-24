@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from 'react';
@@ -64,24 +65,24 @@ export default function ContactPage() {
     <div className="bg-background min-h-screen">
       <div className="fixed inset-0 z-0 bg-grain pointer-events-none" />
 
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12 relative z-10 pt-32 pb-40">
-        <header className="mb-24 text-center">
-          <span className="text-accent font-bold tracking-[0.5em] uppercase text-[10px] mb-6 block">Get In Touch</span>
-          <h1 className="font-headline text-6xl md:text-8xl font-bold mb-10 text-white tracking-tighter leading-none">LET'S START <br/>THE JOURNEY</h1>
-          <p className="text-xl md:text-2xl text-white/40 max-w-2xl mx-auto leading-relaxed font-medium">
+      <div className="max-w-[1400px] mx-auto px-6 lg:px-12 relative z-10 pt-24 md:pt-32 pb-24 md:pb-40">
+        <header className="mb-16 md:mb-24 text-center">
+          <span className="text-accent font-bold tracking-[0.3em] md:tracking-[0.5em] uppercase text-[9px] md:text-[10px] mb-6 block">Get In Touch</span>
+          <h1 className="font-headline text-5xl sm:text-6xl md:text-8xl font-bold mb-8 md:mb-10 text-white tracking-tighter leading-none">LET'S START <br/>THE JOURNEY</h1>
+          <p className="text-lg md:text-2xl text-white/40 max-w-2xl mx-auto leading-relaxed font-medium px-4">
             Have a project that needs a sophisticated touch? We'd love to hear about it.
           </p>
         </header>
 
         {/* FAQ Section */}
-        <section className="mb-40 max-w-[900px] mx-auto">
-          <div className="text-center mb-16">
-            <span className="text-accent font-bold tracking-[0.15em] uppercase text-[10px] mb-4 block">FAQ</span>
-            <h2 className="font-headline text-4xl md:text-5xl font-bold text-white mb-4">Questions & Answers</h2>
-            <p className="text-white/40 text-lg font-medium">Everything you need to know about working with Dezy Enterprise</p>
+        <section className="mb-24 md:mb-40 max-w-[900px] mx-auto">
+          <div className="text-center mb-12 md:mb-16">
+            <span className="text-accent font-bold tracking-[0.1em] md:tracking-[0.15em] uppercase text-[9px] md:text-[10px] mb-4 block">FAQ</span>
+            <h2 className="font-headline text-3xl md:text-5xl font-bold text-white mb-4">Questions & Answers</h2>
+            <p className="text-white/40 text-base md:text-lg font-medium">Everything you need to know about working with Dezy Enterprise</p>
           </div>
 
-          <Accordion type="single" collapsible className="w-full bg-card rounded-[2.5rem] border border-white/5 overflow-hidden shadow-2xl">
+          <Accordion type="single" collapsible className="w-full bg-card rounded-[2rem] md:rounded-[2.5rem] border border-white/5 overflow-hidden shadow-2xl">
             {faqs.map((faq, index) => (
               <AccordionItem 
                 key={index} 
@@ -91,17 +92,17 @@ export default function ContactPage() {
                   "hover:bg-white/[0.02] transition-colors"
                 )}
               >
-                <AccordionTrigger className="px-8 py-8 hover:no-underline group">
-                  <div className="flex items-center justify-between w-full pr-8">
-                    <span className="font-headline text-xl font-bold text-white group-hover:text-accent transition-colors text-left leading-snug">
+                <AccordionTrigger className="px-6 md:px-8 py-6 md:py-8 hover:no-underline group">
+                  <div className="flex items-center justify-between w-full pr-4 md:pr-8">
+                    <span className="font-headline text-lg md:text-xl font-bold text-white group-hover:text-accent transition-colors text-left leading-snug">
                       {faq.question}
                     </span>
-                    <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center group-data-[state=open]:rotate-45 transition-transform duration-500 border border-white/5">
-                      <span className="text-2xl font-light text-accent">+</span>
+                    <div className="w-8 h-8 md:w-10 md:h-10 rounded-full bg-white/5 flex items-center justify-center group-data-[state=open]:rotate-45 transition-transform duration-500 border border-white/5 shrink-0">
+                      <span className="text-xl md:text-2xl font-light text-accent">+</span>
                     </div>
                   </div>
                 </AccordionTrigger>
-                <AccordionContent className="px-8 pb-10 pt-2 text-white/60 text-lg leading-relaxed border-l-4 border-accent ml-8 mr-8 bg-white/[0.01] rounded-xl mb-4">
+                <AccordionContent className="px-6 md:px-8 pb-8 md:pb-10 pt-2 text-white/60 text-base md:text-lg leading-relaxed border-l-4 border-accent ml-6 md:ml-8 mr-6 md:mr-8 bg-white/[0.01] rounded-xl mb-4">
                   {faq.answer}
                 </AccordionContent>
               </AccordionItem>
@@ -109,88 +110,93 @@ export default function ContactPage() {
           </Accordion>
         </section>
 
-        <div className="grid lg:grid-cols-2 gap-24">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 md:gap-24">
           {/* Form */}
-          <div className="bg-card p-10 md:p-16 rounded-[4rem] border border-white/5 shadow-2xl relative overflow-hidden h-fit">
+          <div className="bg-card p-8 md:p-16 rounded-[3rem] md:rounded-[4rem] border border-white/5 shadow-2xl relative overflow-hidden h-fit">
             <div className="absolute top-0 right-0 w-32 h-32 bg-accent/5 blur-3xl pointer-events-none" />
-            <form onSubmit={handleSubmit} className="space-y-10 relative z-10">
-              <div className="grid md:grid-cols-2 gap-10">
+            <form onSubmit={handleSubmit} className="space-y-8 md:space-y-10 relative z-10">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
                 <div className="space-y-4">
-                  <Label htmlFor="name" className="text-white/60 font-bold uppercase tracking-widest text-[10px]">Full Name</Label>
-                  <Input id="name" placeholder="Derrick Binda" required className="h-16 bg-white/5 border-white/10 text-white rounded-2xl focus:border-accent transition-all placeholder:text-white/20" />
+                  <Label htmlFor="name" className="text-white/60 font-bold uppercase tracking-widest text-[9px] md:text-[10px]">Full Name</Label>
+                  <Input id="name" placeholder="Derrick Binda" required className="h-14 md:h-16 bg-white/5 border-white/10 text-white rounded-2xl focus:border-accent transition-all placeholder:text-white/20 text-sm md:text-base" />
                 </div>
                 <div className="space-y-4">
-                  <Label htmlFor="email" className="text-white/60 font-bold uppercase tracking-widest text-[10px]">Email Address</Label>
-                  <Input id="email" type="email" placeholder="derrick@dezy.com" required className="h-16 bg-white/5 border-white/10 text-white rounded-2xl focus:border-accent transition-all placeholder:text-white/20" />
+                  <Label htmlFor="email" className="text-white/60 font-bold uppercase tracking-widest text-[9px] md:text-[10px]">Email Address</Label>
+                  <Input id="email" type="email" placeholder="derrick@dezy.com" required className="h-14 md:h-16 bg-white/5 border-white/10 text-white rounded-2xl focus:border-accent transition-all placeholder:text-white/20 text-sm md:text-base" />
                 </div>
               </div>
 
               <div className="space-y-4">
-                <Label htmlFor="service" className="text-white/60 font-bold uppercase tracking-widest text-[10px]">Interested Division</Label>
-                <select id="service" className="w-full h-16 bg-white/5 border border-white/10 text-white rounded-2xl px-6 text-sm focus:border-accent outline-none appearance-none transition-all cursor-pointer">
-                  <option value="" className="bg-card">Select a division</option>
-                  <option value="arts" className="bg-card">Dezy Arts (Design & Print)</option>
-                  <option value="studios" className="bg-card">Dezy Studios (Photo & Video)</option>
-                  <option value="both" className="bg-card">Collaborative Project</option>
-                </select>
+                <Label htmlFor="service" className="text-white/60 font-bold uppercase tracking-widest text-[9px] md:text-[10px]">Interested Division</Label>
+                <div className="relative">
+                  <select id="service" className="w-full h-14 md:h-16 bg-white/5 border border-white/10 text-white rounded-2xl px-6 text-xs md:text-sm focus:border-accent outline-none appearance-none transition-all cursor-pointer">
+                    <option value="" className="bg-card">Select a division</option>
+                    <option value="arts" className="bg-card">Dezy Arts (Design & Print)</option>
+                    <option value="studios" className="bg-card">Dezy Studios (Photo & Video)</option>
+                    <option value="both" className="bg-card">Collaborative Project</option>
+                  </select>
+                  <div className="absolute right-6 top-1/2 -translate-y-1/2 pointer-events-none opacity-20">
+                    <ArrowRight className="w-4 h-4 rotate-90" />
+                  </div>
+                </div>
               </div>
 
               <div className="space-y-4">
-                <Label htmlFor="message" className="text-white/60 font-bold uppercase tracking-widest text-[10px]">Your Vision</Label>
-                <Textarea id="message" placeholder="Tell us about the remarkable project you have in mind..." className="min-h-[200px] bg-white/5 border-white/10 text-white rounded-2xl p-6 focus:border-accent transition-all placeholder:text-white/20" required />
+                <Label htmlFor="message" className="text-white/60 font-bold uppercase tracking-widest text-[9px] md:text-[10px]">Your Vision</Label>
+                <Textarea id="message" placeholder="Tell us about the remarkable project you have in mind..." className="min-h-[150px] md:min-h-[200px] bg-white/5 border-white/10 text-white rounded-2xl p-6 focus:border-accent transition-all placeholder:text-white/20 text-sm md:text-base" required />
               </div>
 
-              <Button type="submit" className="w-full h-20 rounded-[2.5rem] bg-white text-black hover:bg-white/90 text-xl font-bold shadow-2xl hover:scale-[1.02] transition-all">
-                SEND MESSAGE <Send className="ml-3 w-6 h-6" />
+              <Button type="submit" className="w-full h-16 md:h-20 rounded-[2rem] md:rounded-[2.5rem] bg-white text-black hover:bg-white/90 text-lg md:text-xl font-bold shadow-2xl hover:scale-[1.02] transition-all">
+                SEND MESSAGE <Send className="ml-3 w-5 h-5 md:w-6 md:h-6" />
               </Button>
             </form>
           </div>
 
           {/* Contact Info Column */}
-          <div className="flex flex-col gap-12">
+          <div className="flex flex-col gap-10 md:gap-12">
             <div>
-              <h2 className="font-headline text-3xl font-bold text-white mb-10">Contact Methods</h2>
-              <div className="space-y-6">
+              <h2 className="font-headline text-2xl md:text-3xl font-bold text-white mb-8 md:mb-10 text-center sm:text-left">Contact Methods</h2>
+              <div className="space-y-4 md:space-y-6">
                 {/* WhatsApp Priority Card */}
-                <a href="https://wa.link/o0x965" target="_blank" rel="noopener noreferrer" className="group block bg-[#25D366]/5 border border-[#25D366]/20 p-8 rounded-3xl hover:bg-[#25D366]/10 transition-all duration-300">
-                  <div className="flex items-start justify-between">
-                    <div className="flex gap-6">
-                      <div className="w-16 h-16 rounded-2xl bg-[#25D366] flex items-center justify-center shrink-0 shadow-lg shadow-[#25D366]/20">
-                        <MessageCircle className="w-8 h-8 text-white" />
+                <a href="https://wa.link/o0x965" target="_blank" rel="noopener noreferrer" className="group block bg-[#25D366]/5 border border-[#25D366]/20 p-6 md:p-8 rounded-3xl hover:bg-[#25D366]/10 transition-all duration-300">
+                  <div className="flex flex-col sm:flex-row items-center sm:items-start justify-between gap-6">
+                    <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 md:gap-6 text-center sm:text-left">
+                      <div className="w-14 h-14 md:w-16 md:h-16 rounded-2xl bg-[#25D366] flex items-center justify-center shrink-0 shadow-lg shadow-[#25D366]/20">
+                        <MessageCircle className="w-7 h-7 md:w-8 md:h-8 text-white" />
                       </div>
                       <div>
-                        <h4 className="text-white font-bold text-2xl mb-1">WhatsApp</h4>
-                        <p className="text-white/50 text-base font-medium">Fastest way to reach us</p>
+                        <h4 className="text-white font-bold text-xl md:text-2xl mb-1">WhatsApp</h4>
+                        <p className="text-white/50 text-sm md:text-base font-medium">Fastest way to reach us</p>
                       </div>
                     </div>
-                    <Button className="bg-[#25D366] hover:bg-[#1FAF58] text-white rounded-xl px-6 h-12 font-bold group-hover:scale-105 transition-transform">
+                    <Button className="w-full sm:w-auto bg-[#25D366] hover:bg-[#1FAF58] text-white rounded-xl px-6 h-11 md:h-12 font-bold group-hover:scale-105 transition-transform text-xs md:text-sm">
                       START CHAT
                     </Button>
                   </div>
                 </a>
 
                 {/* Phone Card */}
-                <a href="tel:+447857369910" className="group block bg-white/5 border border-white/10 p-8 rounded-3xl hover:bg-white/10 transition-all duration-300">
-                  <div className="flex items-center gap-6">
-                    <div className="w-16 h-16 rounded-2xl bg-accent/20 flex items-center justify-center shrink-0 border border-accent/20">
-                      <Phone className="w-8 h-8 text-accent" />
+                <a href="tel:+447857369910" className="group block bg-white/5 border border-white/10 p-6 md:p-8 rounded-3xl hover:bg-white/10 transition-all duration-300">
+                  <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 md:gap-6 text-center sm:text-left">
+                    <div className="w-14 h-14 md:w-16 md:h-16 rounded-2xl bg-accent/20 flex items-center justify-center shrink-0 border border-accent/20">
+                      <Phone className="w-7 h-7 md:w-8 md:h-8 text-accent" />
                     </div>
                     <div>
-                      <h4 className="text-white font-bold text-2xl mb-1">+44 7857 369910</h4>
-                      <p className="text-white/40 text-base font-medium">Available Mon-Fri, 9am-6pm GMT</p>
+                      <h4 className="text-white font-bold text-xl md:text-2xl mb-1">+44 7857 369910</h4>
+                      <p className="text-white/40 text-sm md:text-base font-medium">Available Mon-Fri, 9am-6pm GMT</p>
                     </div>
                   </div>
                 </a>
 
                 {/* Email Card */}
-                <a href="mailto:dbinda805@gmail.com" className="group block bg-white/5 border border-white/10 p-8 rounded-3xl hover:bg-white/10 transition-all duration-300">
-                  <div className="flex items-center gap-6">
-                    <div className="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center shrink-0 border border-white/10">
-                      <Mail className="w-8 h-8 text-white/60" />
+                <a href="mailto:dbinda805@gmail.com" className="group block bg-white/5 border border-white/10 p-6 md:p-8 rounded-3xl hover:bg-white/10 transition-all duration-300">
+                  <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 md:gap-6 text-center sm:text-left">
+                    <div className="w-14 h-14 md:w-16 md:h-16 rounded-2xl bg-white/10 flex items-center justify-center shrink-0 border border-white/10">
+                      <Mail className="w-7 h-7 md:w-8 md:h-8 text-white/60" />
                     </div>
                     <div>
-                      <h4 className="text-white font-bold text-2xl mb-1">dbinda805@gmail.com</h4>
-                      <p className="text-white/40 text-base font-medium">We reply within 24 hours</p>
+                      <h4 className="text-white font-bold text-xl md:text-2xl mb-1 text-wrap break-all">dbinda805@gmail.com</h4>
+                      <p className="text-white/40 text-sm md:text-base font-medium">We reply within 24 hours</p>
                     </div>
                   </div>
                 </a>
@@ -198,8 +204,8 @@ export default function ContactPage() {
             </div>
 
             <div>
-              <h3 className="font-headline text-2xl font-bold text-white mb-8">Follow Our Work</h3>
-              <div className="grid gap-4">
+              <h3 className="font-headline text-xl md:text-2xl font-bold text-white mb-6 md:mb-8 text-center sm:text-left">Follow Our Work</h3>
+              <div className="grid gap-3 md:gap-4">
                 {socialLinks.map((link, idx) => (
                   <a 
                     key={idx} 
@@ -207,31 +213,31 @@ export default function ContactPage() {
                     target="_blank" 
                     rel="noopener noreferrer" 
                     className={cn(
-                      "flex items-center justify-between h-20 px-8 rounded-2xl border border-white/10 transition-all duration-300 group",
+                      "flex items-center justify-between min-h-[70px] md:h-20 px-6 md:px-8 rounded-2xl border border-white/10 transition-all duration-300 group",
                       link.color
                     )}
                   >
-                    <div className="flex items-center gap-5">
-                      <link.icon className="w-6 h-6 text-white/40 group-hover:text-white transition-colors" />
+                    <div className="flex items-center gap-4 md:gap-5">
+                      <link.icon className="w-5 h-5 md:w-6 md:h-6 text-white/40 group-hover:text-white transition-colors" />
                       <div>
-                        <p className="text-white font-bold text-lg leading-none mb-1">{link.name}</p>
-                        <p className="text-white/30 text-xs font-medium uppercase tracking-widest">{link.handle} • {link.platform}</p>
+                        <p className="text-white font-bold text-base md:text-lg leading-none mb-1">{link.name}</p>
+                        <p className="text-white/30 text-[10px] md:text-xs font-medium uppercase tracking-widest">{link.handle} • {link.platform}</p>
                       </div>
                     </div>
-                    <ArrowRight className="w-5 h-5 text-white/20 group-hover:text-white transition-all transform group-hover:translate-x-2" />
+                    <ArrowRight className="w-4 h-4 md:w-5 h-5 text-white/20 group-hover:text-white transition-all transform group-hover:translate-x-2 shrink-0" />
                   </a>
                 ))}
               </div>
             </div>
 
-            <div className="bg-card rounded-[3rem] p-10 border border-white/5 relative overflow-hidden group">
-              <div className="relative z-10 flex items-start gap-6">
-                <div className="w-14 h-14 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center shrink-0">
-                  <MapPin className="w-7 h-7 text-accent" />
+            <div className="bg-card rounded-[2rem] md:rounded-[3rem] p-8 md:p-10 border border-white/5 relative overflow-hidden group">
+              <div className="relative z-10 flex flex-col sm:flex-row items-center sm:items-start gap-4 md:gap-6 text-center sm:text-left">
+                <div className="w-12 h-12 md:w-14 md:h-14 rounded-xl md:rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center shrink-0">
+                  <MapPin className="w-6 h-6 md:w-7 md:h-7 text-accent" />
                 </div>
                 <div>
-                  <h4 className="text-white font-bold text-2xl mb-2">Derby, United Kingdom</h4>
-                  <p className="text-white/40 text-base leading-relaxed font-medium">
+                  <h4 className="text-white font-bold text-xl md:text-2xl mb-2">Derby, United Kingdom</h4>
+                  <p className="text-white/40 text-sm md:text-base leading-relaxed font-medium">
                     Operating internationally from our UK headquarters. Available for global travel and remote design sessions.
                   </p>
                 </div>
