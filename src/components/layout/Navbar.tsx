@@ -177,85 +177,105 @@ const Navbar = () => {
 
       {/* Mobile Menu Overlay - Rendered in Portal */}
       {mounted && createPortal(
-        <div 
-          className={cn(
-            "md:hidden fixed inset-0 z-[9999] bg-background flex flex-col items-center justify-center transition-all duration-350 ease-in-out pointer-events-none opacity-0 translate-y-[-10px]",
-            isOpen && "pointer-events-auto opacity-100 translate-y-0"
-          )}
-          style={{ height: '100dvh' }}
-          role="dialog"
-          aria-modal="true"
-        >
-          {/* Close button in top-right */}
-          <button 
-            className="absolute top-6 right-6 p-2 text-white transition-transform active:scale-90"
+        <>
+          {/* Backdrop */}
+          <div 
+            className={cn(
+              "fixed inset-0 z-[9998] bg-black/80 backdrop-blur-md transition-opacity duration-300 md:hidden",
+              isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+            )}
             onClick={() => setIsOpen(false)}
-            aria-label="Close menu"
+          />
+          
+          {/* Centered Overlay Menu */}
+          <div 
+            className={cn(
+              "md:hidden fixed left-1/2 -translate-x-1/2 z-[9999] bg-[#050505] border border-white/10 shadow-2xl flex flex-col items-center justify-center transition-all duration-300 ease-in-out pointer-events-none opacity-0 scale-95",
+              isOpen && "pointer-events-auto opacity-100 scale-100"
+            )}
+            style={{ 
+              height: '95dvh', 
+              width: 'calc(100% - 2rem)', 
+              top: '2.5dvh',
+              borderRadius: '2.5rem'
+            }}
+            role="dialog"
+            aria-modal="true"
           >
-            <X className="w-8 h-8" />
-          </button>
+            {/* Close button in top-right */}
+            <button 
+              className="absolute top-6 right-6 p-2 text-white transition-transform active:scale-90"
+              onClick={() => setIsOpen(false)}
+              aria-label="Close menu"
+            >
+              <X className="w-8 h-8" />
+            </button>
 
-          <div className="flex flex-col items-center gap-10 text-center p-6 w-full max-h-full overflow-y-auto">
-            <div className="flex flex-col gap-8">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className={cn(
-                    "text-2xl font-bold tracking-tighter transition-colors",
-                    pathname === link.href ? "text-accent" : "text-white hover:text-accent"
-                  )}
-                  onClick={() => setIsOpen(false)}
-                >
-                  {link.name}
-                </Link>
-              ))}
-            </div>
-
-            <div className="h-px bg-white/10 w-32" />
-
-            <div className="flex flex-col gap-6">
-              <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-muted-foreground">Expertise</span>
+            <div className="flex flex-col items-center gap-6 text-center p-6 w-full max-h-full overflow-y-auto">
+              {/* Primary Links */}
               <div className="flex flex-col gap-5">
-                {divisions.map((div) => (
-                  <Link 
-                    key={div.name} 
-                    href={div.href}
-                    className="flex items-center gap-4 text-xl font-semibold text-white/60 hover:text-white transition-colors"
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.name}
+                    href={link.href}
+                    className={cn(
+                      "text-xl font-bold tracking-tight transition-colors",
+                      pathname === link.href ? "text-accent" : "text-white hover:text-accent"
+                    )}
                     onClick={() => setIsOpen(false)}
                   >
-                    <div className={cn("p-2 rounded-lg bg-white/5", div.color)}>
-                      <div.icon className="w-5 h-5" />
-                    </div>
-                    {div.name}
+                    {link.name}
                   </Link>
                 ))}
               </div>
-            </div>
 
-            <div className="h-px bg-white/10 w-32" />
-            
-            <div className="flex flex-col gap-8 items-center">
-              <div className="flex items-center gap-10">
-                 {socialIcons.map((item, idx) => (
-                   <a 
-                    key={idx} 
-                    href={item.href} 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className={cn("transition-transform active:scale-90 scale-150", item.color)}
-                    aria-label={item.label}
-                   >
-                     <item.icon className="w-6 h-6" />
-                   </a>
-                 ))}
+              <div className="h-px bg-white/10 w-24" />
+
+              {/* Division Links */}
+              <div className="flex flex-col gap-4 w-full max-w-[240px]">
+                <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-muted-foreground">Expertise</span>
+                <div className="flex flex-col gap-3">
+                  {divisions.map((div) => (
+                    <Link 
+                      key={div.name} 
+                      href={div.href}
+                      className="flex items-center gap-3 text-lg font-semibold text-white/60 hover:text-white transition-colors"
+                      onClick={() => setIsOpen(false)}
+                    >
+                      <div className={cn("p-1.5 rounded-lg bg-white/5", div.color)}>
+                        <div.icon className="w-4 h-4" />
+                      </div>
+                      <span className="truncate">{div.name}</span>
+                    </Link>
+                  ))}
+                </div>
               </div>
-              <Button asChild className="h-16 rounded-2xl bg-white text-black font-bold text-xl px-12 shadow-xl">
-                <Link href="/contact" onClick={() => setIsOpen(false)}>START A PROJECT</Link>
-              </Button>
+
+              <div className="h-px bg-white/10 w-24" />
+              
+              {/* CTA & Socials */}
+              <div className="flex flex-col gap-6 items-center w-full">
+                <div className="flex items-center gap-8">
+                   {socialIcons.map((item, idx) => (
+                     <a 
+                      key={idx} 
+                      href={item.href} 
+                      target={item.href.startsWith('http') ? "_blank" : undefined} 
+                      rel={item.href.startsWith('http') ? "noopener noreferrer" : undefined} 
+                      className={cn("transition-transform active:scale-90 scale-125", item.color)}
+                      aria-label={item.label}
+                     >
+                       <item.icon className="w-6 h-6" />
+                     </a>
+                   ))}
+                </div>
+                <Button asChild className="h-14 w-full max-w-[240px] rounded-2xl bg-white text-black font-bold text-lg px-8 shadow-xl">
+                  <Link href="/contact" onClick={() => setIsOpen(false)}>START A PROJECT</Link>
+                </Button>
+              </div>
             </div>
           </div>
-        </div>,
+        </>,
         document.body
       )}
     </>
