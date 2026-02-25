@@ -202,7 +202,7 @@ const Navbar = () => {
                   key={link.name}
                   href={link.href}
                   className={cn(
-                    "text-5xl font-bold tracking-tighter transition-colors",
+                    "text-2xl font-bold tracking-tighter transition-colors",
                     pathname === link.href ? "text-accent" : "text-white hover:text-accent"
                   )}
                   onClick={() => setIsOpen(false)}
