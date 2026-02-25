@@ -69,23 +69,23 @@ const Footer = () => {
               </div>
               <div className="flex flex-col">
                 <span className="font-headline font-bold text-xl leading-none tracking-tight text-white">DEZY</span>
-                <span className="text-[9px] tracking-[0.3em] font-bold text-white/40 uppercase">Enterprise</span>
+                <span className="text-xs tracking-[0.3em] font-bold text-white/40 uppercase">Enterprise</span>
               </div>
             </Link>
-            <p className="text-white/40 text-sm leading-relaxed max-w-xs font-medium">
+            <p className="text-white/40 text-base leading-relaxed max-w-xs font-medium">
               A dual-division creative house specializing in artisanal craft and cinematic production. Based in Derby, serving the world.
             </p>
           </div>
 
           {/* Services Column */}
           <div>
-            <h4 className="font-headline font-bold text-[10px] uppercase tracking-[0.4em] text-white/20 mb-8 md:mb-10">Expertise</h4>
+            <h4 className="font-headline font-bold text-xs uppercase tracking-[0.4em] text-white/20 mb-8 md:mb-10">Expertise</h4>
             <div className="space-y-8 md:space-y-10">
               <div>
                 <Link href="/arts" className="text-white font-bold text-sm hover:text-[#FF6B35] transition-colors block mb-2">Dezy Arts (Design & Print)</Link>
                 <ul className="space-y-2">
                   {['Graphic Design', 'Screen Printing', 'Custom Merchandise'].map(item => (
-                    <li key={item} className="text-white/40 text-xs font-medium">{item}</li>
+                    <li key={item} className="text-white/40 text-sm font-medium">{item}</li>
                   ))}
                 </ul>
               </div>
@@ -93,7 +93,7 @@ const Footer = () => {
                 <Link href="/studios" className="text-white font-bold text-sm hover:text-[#06A77D] transition-colors block mb-2">Dezy Studios (Media)</Link>
                 <ul className="space-y-2">
                   {['Photography', 'Videography', 'Web Development'].map(item => (
-                    <li key={item} className="text-white/40 text-xs font-medium">{item === 'Web Development' ? 'Web Dev (Partner)' : item}</li>
+                    <li key={item} className="text-white/40 text-sm font-medium">{item === 'Web Development' ? 'Web Dev (Partner)' : item}</li>
                   ))}
                 </ul>
               </div>
@@ -102,7 +102,7 @@ const Footer = () => {
 
           {/* Exploration Column */}
           <div>
-            <h4 className="font-headline font-bold text-[10px] uppercase tracking-[0.4em] text-white/20 mb-8 md:mb-10">Exploration</h4>
+            <h4 className="font-headline font-bold text-xs uppercase tracking-[0.4em] text-white/20 mb-8 md:mb-10">Exploration</h4>
             <ul className="flex flex-col gap-4 md:gap-6 mb-10">
               {[
                 { name: 'About Our Journey', href: '/about' },
@@ -118,7 +118,7 @@ const Footer = () => {
               ))}
             </ul>
 
-            <h5 className="text-[10px] font-bold uppercase tracking-[0.3em] text-white/20 mb-6">Connect</h5>
+            <h5 className="text-xs font-bold uppercase tracking-[0.3em] text-white/20 mb-6">Connect</h5>
             <div className="flex flex-wrap gap-3">
               {socialLinks.map((social) => (
                 <a 
@@ -140,7 +140,7 @@ const Footer = () => {
 
           {/* Contact Column */}
           <div>
-            <h4 className="font-headline font-bold text-[10px] uppercase tracking-[0.4em] text-white/20 mb-8 md:mb-10">Get In Touch</h4>
+            <h4 className="font-headline font-bold text-xs uppercase tracking-[0.4em] text-white/20 mb-8 md:mb-10">Get In Touch</h4>
             <ul className="flex flex-col gap-6 md:gap-8">
               {contactMethods.map((method, idx) => (
                 <li key={idx} className="flex gap-4 items-start group">
@@ -163,7 +163,7 @@ const Footer = () => {
                         {method.text}
                       </a>
                     )}
-                    <p className="text-white/30 text-[9px] uppercase tracking-widest mt-1 flex items-center gap-2">
+                    <p className="text-white/30 text-xs uppercase tracking-widest mt-1 flex items-center gap-2">
                       {method.label}
                       {method.isWhatsApp && <span className="w-1.5 h-1.5 rounded-full bg-[#25D366] animate-pulse" />}
                     </p>
@@ -175,7 +175,7 @@ const Footer = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 md:pt-12 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8 text-[9px] md:text-[10px] font-bold uppercase tracking-[0.3em] text-white/20 text-center md:text-left">
+        <div className="pt-8 md:pt-12 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8 text-xs font-bold uppercase tracking-[0.3em] text-white/20 text-center md:text-left">
           <p>© {currentYear} Dezy Enterprise. Built with care in Derby, UK.</p>
           <div className="flex items-center gap-6 md:gap-10">
             <Link href="#" className="hover:text-white transition-colors">Privacy Policy</Link>

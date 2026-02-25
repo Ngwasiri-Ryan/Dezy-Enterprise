@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useRef, useState } from 'react';
@@ -99,7 +100,7 @@ export default function ContactPage() {
 
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12 relative z-10 pt-24 md:pt-32 pb-24 md:pb-40">
         <header className="mb-16 md:mb-24 text-center">
-          <span className="text-accent font-bold tracking-[0.3em] md:tracking-[0.5em] uppercase text-[9px] md:text-[10px] mb-6 block">Get In Touch</span>
+          <span className="text-accent font-bold tracking-[0.3em] md:tracking-[0.5em] uppercase text-xs mb-6 block">Get In Touch</span>
           <h1 className="font-headline text-5xl sm:text-6xl md:text-8xl font-bold mb-8 md:mb-10 text-white tracking-tighter leading-none">LET'S START <br/>THE JOURNEY</h1>
           <p className="text-lg md:text-2xl text-white/40 max-w-2xl mx-auto leading-relaxed font-medium px-4">
             Have a project that needs a sophisticated touch? We'd love to hear about it.
@@ -109,7 +110,7 @@ export default function ContactPage() {
         {/* FAQ Section */}
         <section className="mb-24 md:mb-40 max-w-[900px] mx-auto">
           <div className="text-center mb-12 md:mb-16">
-            <span className="text-accent font-bold tracking-[0.1em] md:tracking-[0.15em] uppercase text-[9px] md:text-[10px] mb-4 block">FAQ</span>
+            <span className="text-accent font-bold tracking-[0.1em] md:tracking-[0.15em] uppercase text-xs mb-4 block">FAQ</span>
             <h2 className="font-headline text-3xl md:text-5xl font-bold text-white mb-4">Questions & Answers</h2>
             <p className="text-white/40 text-base md:text-lg font-medium">Everything you need to know about working with Dezy Enterprise</p>
           </div>
@@ -152,36 +153,36 @@ export default function ContactPage() {
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
                 <div className="space-y-4">
-                  <Label htmlFor="name" className="text-white/60 font-bold uppercase tracking-widest text-[9px] md:text-[10px]">Full Name</Label>
+                  <Label htmlFor="name" className="text-white/60 font-bold uppercase tracking-widest text-sm">Full Name</Label>
                   <Input 
                     id="name" 
                     name="name"
                     placeholder="Derrick Binda" 
                     required 
-                    className="h-14 md:h-16 bg-white/5 border-white/10 text-white rounded-2xl focus:border-accent transition-all placeholder:text-white/20 text-sm md:text-base" 
+                    className="h-14 md:h-16 bg-white/5 border-white/10 text-white rounded-2xl focus:border-accent transition-all placeholder:text-white/20 text-base" 
                   />
                 </div>
                 <div className="space-y-4">
-                  <Label htmlFor="from_email" className="text-white/60 font-bold uppercase tracking-widest text-[9px] md:text-[10px]">Email Address</Label>
+                  <Label htmlFor="from_email" className="text-white/60 font-bold uppercase tracking-widest text-sm">Email Address</Label>
                   <Input 
                     id="from_email" 
                     name="from_email"
                     type="email" 
                     placeholder="hello@example.com" 
                     required 
-                    className="h-14 md:h-16 bg-white/5 border-white/10 text-white rounded-2xl focus:border-accent transition-all placeholder:text-white/20 text-sm md:text-base" 
+                    className="h-14 md:h-16 bg-white/5 border-white/10 text-white rounded-2xl focus:border-accent transition-all placeholder:text-white/20 text-base" 
                   />
                 </div>
               </div>
 
               <div className="space-y-4">
-                <Label htmlFor="service" className="text-white/60 font-bold uppercase tracking-widest text-[9px] md:text-[10px]">Interested Division</Label>
+                <Label htmlFor="service" className="text-white/60 font-bold uppercase tracking-widest text-sm">Interested Division</Label>
                 <div className="relative">
                   <select 
                     id="service" 
                     name="service"
                     required
-                    className="w-full h-14 md:h-16 bg-white/5 border border-white/10 text-white rounded-2xl px-6 text-xs md:text-sm focus:border-accent outline-none appearance-none transition-all cursor-pointer"
+                    className="w-full h-14 md:h-16 bg-white/5 border border-white/10 text-white rounded-2xl px-6 text-sm md:text-base focus:border-accent outline-none appearance-none transition-all cursor-pointer"
                   >
                     <option value="" className="bg-card">Select a division</option>
                     <option value="Dezy Arts (Design & Print)" className="bg-card">Dezy Arts (Design & Print)</option>
@@ -195,12 +196,12 @@ export default function ContactPage() {
               </div>
 
               <div className="space-y-4">
-                <Label htmlFor="message" className="text-white/60 font-bold uppercase tracking-widest text-[9px] md:text-[10px]">Your Vision</Label>
+                <Label htmlFor="message" className="text-white/60 font-bold uppercase tracking-widest text-sm">Your Vision</Label>
                 <Textarea 
                   id="message" 
                   name="message"
                   placeholder="Tell us about the remarkable project you have in mind..." 
-                  className="min-h-[150px] md:min-h-[200px] bg-white/5 border-white/10 text-white rounded-2xl p-6 focus:border-accent transition-all placeholder:text-white/20 text-sm md:text-base" 
+                  className="min-h-[150px] md:min-h-[200px] bg-white/5 border-white/10 text-white rounded-2xl p-6 focus:border-accent transition-all placeholder:text-white/20 text-base" 
                   required 
                 />
               </div>
@@ -236,7 +237,7 @@ export default function ContactPage() {
                         <p className="text-white/50 text-sm md:text-base font-medium">Fastest way to reach us</p>
                       </div>
                     </div>
-                    <Button className="w-full sm:w-auto bg-[#25D366] hover:bg-[#1FAF58] text-white rounded-xl px-6 h-11 md:h-12 font-bold group-hover:scale-105 transition-transform text-xs md:text-sm">
+                    <Button className="w-full sm:w-auto bg-[#25D366] hover:bg-[#1FAF58] text-white rounded-xl px-6 h-11 md:h-12 font-bold group-hover:scale-105 transition-transform text-sm">
                       START CHAT
                     </Button>
                   </div>
@@ -288,7 +289,7 @@ export default function ContactPage() {
                       <link.icon className="w-5 h-5 md:w-6 md:h-6 text-white/40 group-hover:text-white transition-colors" />
                       <div>
                         <p className="text-white font-bold text-base md:text-lg leading-none mb-1">{link.name}</p>
-                        <p className="text-white/30 text-[10px] md:text-xs font-medium uppercase tracking-widest">{link.handle} • {link.platform}</p>
+                        <p className="text-white/30 text-xs font-medium uppercase tracking-widest">{link.handle} • {link.platform}</p>
                       </div>
                     </div>
                     <ArrowRight className="w-4 h-4 md:w-5 h-5 text-white/20 group-hover:text-white transition-all transform group-hover:translate-x-2 shrink-0" />
