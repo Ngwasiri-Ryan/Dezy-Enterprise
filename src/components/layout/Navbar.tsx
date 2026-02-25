@@ -2,6 +2,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X, ChevronDown, Sparkles, Camera, Instagram, Phone, MessageCircle, Code2 } from 'lucide-react';
@@ -17,9 +18,11 @@ import {
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
+    setMounted(true);
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
     };
@@ -78,113 +81,128 @@ const Navbar = () => {
   ];
 
   return (
-    <nav className={cn(
-      "fixed top-0 left-0 right-0 z-[100] transition-all duration-500",
-      scrolled ? "bg-background/95 backdrop-blur-xl py-4 border-b border-white/5" : "bg-transparent py-6 md:py-8"
-    )}>
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12 flex items-center justify-between relative z-[110]">
-        <Link href="/" className="group flex items-center gap-3">
-          <div className="w-9 h-9 md:w-10 md:h-10 bg-white flex items-center justify-center rounded-xl transition-transform group-hover:scale-110">
-            <span className="text-black font-headline text-lg md:text-xl font-bold italic">D</span>
-          </div>
-          <div className="flex flex-col">
-            <span className="font-headline font-bold text-lg md:text-xl leading-none tracking-tight text-white">DEZY</span>
-            <span className="text-[8px] md:text-[9px] tracking-[0.3em] font-bold text-muted-foreground uppercase">Enterprise</span>
-          </div>
-        </Link>
+    <>
+      <nav className={cn(
+        "fixed top-0 left-0 w-full z-[100] transition-all duration-500",
+        scrolled ? "bg-background/95 backdrop-blur-xl py-4 border-b border-white/5" : "bg-transparent py-6 md:py-8"
+      )}>
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-12 flex items-center justify-between">
+          <Link href="/" className="group flex items-center gap-3">
+            <div className="w-9 h-9 md:w-10 md:h-10 bg-white flex items-center justify-center rounded-xl transition-transform group-hover:scale-110">
+              <span className="text-black font-headline text-lg md:text-xl font-bold italic">D</span>
+            </div>
+            <div className="flex flex-col">
+              <span className="font-headline font-bold text-lg md:text-xl leading-none tracking-tight text-white">DEZY</span>
+              <span className="text-[8px] md:text-[9px] tracking-[0.3em] font-bold text-muted-foreground uppercase">Enterprise</span>
+            </div>
+          </Link>
 
-        {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-10">
-          <div className="flex items-center gap-8">
-            <DropdownMenu>
-              <DropdownMenuTrigger className="flex items-center gap-1.5 font-medium text-white/80 hover:text-white transition-colors outline-none text-[10px] uppercase tracking-[0.2em]">
-                Services <ChevronDown className="w-3.5 h-3.5" />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="start" className="w-72 p-3 bg-card border-white/10">
-                {divisions.map((div) => (
-                  <DropdownMenuItem key={div.name} asChild className="p-3 cursor-pointer rounded-xl focus:bg-white/5">
-                    <Link href={div.href} className="flex flex-col">
-                      <div className="flex items-center justify-between w-full">
-                        <div className="flex items-center gap-3 font-semibold text-white">
-                          <div className={cn("p-1.5 rounded-lg bg-white/5", div.color)}>
-                            <div.icon className="w-4 h-4" />
+          {/* Desktop Nav */}
+          <div className="hidden md:flex items-center gap-10">
+            <div className="flex items-center gap-8">
+              <DropdownMenu>
+                <DropdownMenuTrigger className="flex items-center gap-1.5 font-medium text-white/80 hover:text-white transition-colors outline-none text-[10px] uppercase tracking-[0.2em]">
+                  Services <ChevronDown className="w-3.5 h-3.5" />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start" className="w-72 p-3 bg-card border-white/10">
+                  {divisions.map((div) => (
+                    <DropdownMenuItem key={div.name} asChild className="p-3 cursor-pointer rounded-xl focus:bg-white/5">
+                      <Link href={div.href} className="flex flex-col">
+                        <div className="flex items-center justify-between w-full">
+                          <div className="flex items-center gap-3 font-semibold text-white">
+                            <div className={cn("p-1.5 rounded-lg bg-white/5", div.color)}>
+                              <div.icon className="w-4 h-4" />
+                            </div>
+                            {div.name}
                           </div>
-                          {div.name}
+                          {div.isPartner && (
+                            <span className="text-[8px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#06A77D]/10 text-[#06A77D] border border-[#06A77D]/20">Partner</span>
+                          )}
                         </div>
-                        {div.isPartner && (
-                          <span className="text-[8px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#06A77D]/10 text-[#06A77D] border border-[#06A77D]/20">Partner</span>
-                        )}
-                      </div>
-                      <span className="text-[11px] text-muted-foreground ml-9 uppercase tracking-wider mt-1">{div.desc}</span>
-                    </Link>
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
+                        <span className="text-[11px] text-muted-foreground ml-9 uppercase tracking-wider mt-1">{div.desc}</span>
+                      </Link>
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
 
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                className={cn(
-                  "text-[10px] font-bold uppercase tracking-[0.2em] transition-all relative after:absolute after:bottom-[-4px] after:left-1/2 after:w-0 after:h-[1px] after:bg-accent after:transition-all after:duration-300 hover:after:left-0 hover:after:w-full",
-                  pathname === link.href ? "text-accent after:w-full after:left-0" : "text-white/60 hover:text-white"
-                )}
-              >
-                {link.name}
-              </Link>
-            ))}
-          </div>
-
-          <div className="h-6 w-px bg-white/10" />
-
-          <div className="flex items-center gap-5">
-            {socialIcons.map((item, idx) => (
-              <a 
-                key={idx} 
-                href={item.href} 
-                target={item.href.startsWith('http') ? "_blank" : undefined}
-                rel={item.href.startsWith('http') ? "noopener noreferrer" : undefined}
-                className={cn("text-white/40 transition-all duration-300 hover:scale-110", item.color)}
-                title={item.label}
-                aria-label={item.label}
-              >
-                <item.icon className="w-5 h-5" />
-              </a>
-            ))}
-          </div>
-          
-          <Button asChild className="rounded-xl h-11 px-6 bg-white text-black hover:bg-white/90 font-bold transition-all hover:scale-105">
-            <Link href="/contact">LET'S TALK</Link>
-          </Button>
-        </div>
-
-        {/* Mobile Toggle */}
-        <button 
-          className="md:hidden p-2 text-white transition-transform active:scale-90 relative z-[120]"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-expanded={isOpen}
-          aria-label={isOpen ? "Close menu" : "Open menu"}
-        >
-          {isOpen ? <X className="w-8 h-8" /> : <Menu className="w-8 h-8" />}
-        </button>
-      </div>
-
-      {/* Mobile Menu Overlay */}
-      {isOpen && (
-        <div 
-          className="md:hidden fixed inset-0 z-[105] bg-background flex flex-col items-center justify-center animate-in fade-in slide-in-from-top-4 duration-300"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className="flex flex-col items-center gap-8 text-center p-6">
-            <div className="flex flex-col gap-6">
               {navLinks.map((link) => (
                 <Link
                   key={link.name}
                   href={link.href}
                   className={cn(
-                    "text-4xl sm:text-5xl font-bold tracking-tighter transition-colors",
+                    "text-[10px] font-bold uppercase tracking-[0.2em] transition-all relative after:absolute after:bottom-[-4px] after:left-1/2 after:w-0 after:h-[1px] after:bg-accent after:transition-all after:duration-300 hover:after:left-0 hover:after:w-full",
+                    pathname === link.href ? "text-accent after:w-full after:left-0" : "text-white/60 hover:text-white"
+                  )}
+                >
+                  {link.name}
+                </Link>
+              ))}
+            </div>
+
+            <div className="h-6 w-px bg-white/10" />
+
+            <div className="flex items-center gap-5">
+              {socialIcons.map((item, idx) => (
+                <a 
+                  key={idx} 
+                  href={item.href} 
+                  target={item.href.startsWith('http') ? "_blank" : undefined}
+                  rel={item.href.startsWith('http') ? "noopener noreferrer" : undefined}
+                  className={cn("text-white/40 transition-all duration-300 hover:scale-110", item.color)}
+                  title={item.label}
+                  aria-label={item.label}
+                >
+                  <item.icon className="w-5 h-5" />
+                </a>
+              ))}
+            </div>
+            
+            <Button asChild className="rounded-xl h-11 px-6 bg-white text-black hover:bg-white/90 font-bold transition-all hover:scale-105">
+              <Link href="/contact">LET'S TALK</Link>
+            </Button>
+          </div>
+
+          {/* Mobile Toggle */}
+          <button 
+            className="md:hidden p-2 text-white transition-transform active:scale-90"
+            onClick={() => setIsOpen(true)}
+            aria-expanded={isOpen}
+            aria-label="Open menu"
+          >
+            <Menu className="w-8 h-8" />
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobile Menu Overlay - Rendered in Portal */}
+      {mounted && createPortal(
+        <div 
+          className={cn(
+            "md:hidden fixed inset-0 z-[9999] bg-background flex flex-col items-center justify-center transition-all duration-350 ease-in-out pointer-events-none opacity-0 translate-y-[-10px]",
+            isOpen && "pointer-events-auto opacity-100 translate-y-0"
+          )}
+          style={{ height: '100dvh' }}
+          role="dialog"
+          aria-modal="true"
+        >
+          {/* Close button in top-right */}
+          <button 
+            className="absolute top-6 right-6 p-2 text-white transition-transform active:scale-90"
+            onClick={() => setIsOpen(false)}
+            aria-label="Close menu"
+          >
+            <X className="w-8 h-8" />
+          </button>
+
+          <div className="flex flex-col items-center gap-10 text-center p-6 w-full max-h-full overflow-y-auto">
+            <div className="flex flex-col gap-8">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  className={cn(
+                    "text-5xl font-bold tracking-tighter transition-colors",
                     pathname === link.href ? "text-accent" : "text-white hover:text-accent"
                   )}
                   onClick={() => setIsOpen(false)}
@@ -196,18 +214,18 @@ const Navbar = () => {
 
             <div className="h-px bg-white/10 w-32" />
 
-            <div className="flex flex-col gap-4">
-              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-muted-foreground">Expertise</span>
-              <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-6">
+              <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-muted-foreground">Expertise</span>
+              <div className="flex flex-col gap-5">
                 {divisions.map((div) => (
                   <Link 
                     key={div.name} 
                     href={div.href}
-                    className="flex items-center gap-3 text-lg font-semibold text-white/60 hover:text-white transition-colors"
+                    className="flex items-center gap-4 text-xl font-semibold text-white/60 hover:text-white transition-colors"
                     onClick={() => setIsOpen(false)}
                   >
-                    <div className={cn("p-1.5 rounded-lg bg-white/5", div.color)}>
-                      <div.icon className="w-4 h-4" />
+                    <div className={cn("p-2 rounded-lg bg-white/5", div.color)}>
+                      <div.icon className="w-5 h-5" />
                     </div>
                     {div.name}
                   </Link>
@@ -217,29 +235,30 @@ const Navbar = () => {
 
             <div className="h-px bg-white/10 w-32" />
             
-            <div className="flex flex-col gap-6 items-center">
-              <div className="flex items-center gap-8">
+            <div className="flex flex-col gap-8 items-center">
+              <div className="flex items-center gap-10">
                  {socialIcons.map((item, idx) => (
                    <a 
                     key={idx} 
                     href={item.href} 
                     target="_blank" 
                     rel="noopener noreferrer" 
-                    className={cn("transition-transform active:scale-90 scale-125", item.color)}
+                    className={cn("transition-transform active:scale-90 scale-150", item.color)}
                     aria-label={item.label}
                    >
                      <item.icon className="w-6 h-6" />
                    </a>
                  ))}
               </div>
-              <Button asChild className="h-14 rounded-2xl bg-white text-black font-bold text-lg px-10 shadow-xl">
+              <Button asChild className="h-16 rounded-2xl bg-white text-black font-bold text-xl px-12 shadow-xl">
                 <Link href="/contact" onClick={() => setIsOpen(false)}>START A PROJECT</Link>
               </Button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
-    </nav>
+    </>
   );
 };
 
