@@ -51,7 +51,7 @@ const Footer = () => {
   ];
 
   const contactMethods = [
-    { icon: Mail, text: 'dbinda805@gmail.com', href: 'mailto:dbinda805@gmail.com', label: 'Email' },
+    { icon: Mail, text: 'info@dezyenterprise.com', href: 'mailto:info@dezyenterprise.com', label: 'Email' },
     { icon: Phone, text: '+44 7857 369910', href: 'tel:+447857369910', label: 'Phone (UK)' },
     { icon: MessageCircle, text: 'WhatsApp', href: 'https://wa.link/o0x965', label: 'Fastest Response', isWhatsApp: true },
     { icon: MapPin, text: 'Derby, United Kingdom', label: 'Location', isStatic: true },

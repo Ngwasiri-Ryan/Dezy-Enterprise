@@ -101,9 +101,9 @@ export default function ArtsPage() {
               <Phone className="w-5 h-5 text-[#FF6B35] group-hover:scale-110 transition-transform" />
               <span className="font-bold text-sm tracking-widest">+44 7857 369910</span>
             </a>
-            <a href="mailto:dbinda805@gmail.com" className="flex items-center gap-3 text-white/40 hover:text-white transition-colors group">
+            <a href="mailto:info@dezyenterprise.com" className="flex items-center gap-3 text-white/40 hover:text-white transition-colors group">
               <Mail className="w-5 h-5 text-[#FF6B35] group-hover:scale-110 transition-transform" />
-              <span className="font-bold text-sm tracking-widest">dbinda805@gmail.com</span>
+              <span className="font-bold text-sm tracking-widest">info@dezyenterprise.com</span>
             </a>
           </div>
         </div>

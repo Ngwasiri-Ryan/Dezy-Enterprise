@@ -122,7 +122,7 @@ export default function ContactPage() {
                 </div>
                 <div className="space-y-4">
                   <Label htmlFor="email" className="text-white/60 font-bold uppercase tracking-widest text-[9px] md:text-[10px]">Email Address</Label>
-                  <Input id="email" type="email" placeholder="derrick@dezy.com" required className="h-14 md:h-16 bg-white/5 border-white/10 text-white rounded-2xl focus:border-accent transition-all placeholder:text-white/20 text-sm md:text-base" />
+                  <Input id="email" type="email" placeholder="hello@example.com" required className="h-14 md:h-16 bg-white/5 border-white/10 text-white rounded-2xl focus:border-accent transition-all placeholder:text-white/20 text-sm md:text-base" />
                 </div>
               </div>
 
@@ -189,13 +189,13 @@ export default function ContactPage() {
                 </a>
 
                 {/* Email Card */}
-                <a href="mailto:dbinda805@gmail.com" className="group block bg-white/5 border border-white/10 p-6 md:p-8 rounded-3xl hover:bg-white/10 transition-all duration-300">
+                <a href="mailto:info@dezyenterprise.com" className="group block bg-white/5 border border-white/10 p-6 md:p-8 rounded-3xl hover:bg-white/10 transition-all duration-300">
                   <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 md:gap-6 text-center sm:text-left">
                     <div className="w-14 h-14 md:w-16 md:h-16 rounded-2xl bg-white/10 flex items-center justify-center shrink-0 border border-white/10">
                       <Mail className="w-7 h-7 md:w-8 md:h-8 text-white/60" />
                     </div>
                     <div>
-                      <h4 className="text-white font-bold text-xl md:text-2xl mb-1 text-wrap break-all">dbinda805@gmail.com</h4>
+                      <h4 className="text-white font-bold text-xl md:text-2xl mb-1 text-wrap break-all">info@dezyenterprise.com</h4>
                       <p className="text-white/40 text-sm md:text-base font-medium">We reply within 24 hours</p>
                     </div>
                   </div>
