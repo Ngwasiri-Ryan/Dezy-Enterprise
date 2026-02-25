@@ -1,8 +1,8 @@
-
 "use client";
 
-import React from 'react';
-import { Mail, Phone, MapPin, Send, MessageCircle, Instagram, Facebook, ArrowRight } from 'lucide-react';
+import React, { useRef, useState } from 'react';
+import emailjs from '@emailjs/browser';
+import { Mail, Phone, MapPin, Send, MessageCircle, Instagram, Facebook, ArrowRight, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -18,13 +18,45 @@ import { cn } from '@/lib/utils';
 
 export default function ContactPage() {
   const { toast } = useToast();
+  const formRef = useRef<HTMLFormElement>(null);
+  const [isSending, setIsSending] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    toast({
-      title: "Message Sent!",
-      description: "We'll get back to you within 24 hours.",
-    });
+    if (!formRef.current) return;
+
+    setIsSending(true);
+
+    try {
+      // Initialize time field with current timestamp
+      const timeInput = formRef.current.querySelector('input[name="time"]') as HTMLInputElement;
+      if (timeInput) {
+        timeInput.value = new Date().toLocaleString();
+      }
+
+      await emailjs.sendForm(
+        'service_imgu6bk',
+        'template_2onia58',
+        formRef.current,
+        'gzj-1Y3_Y47IqP2CV'
+      );
+
+      toast({
+        title: "Message Sent!",
+        description: "Thank you for contacting Dezy Enterprise. We will respond shortly.",
+      });
+
+      formRef.current.reset();
+    } catch (error) {
+      console.error('EmailJS Error:', error);
+      toast({
+        variant: "destructive",
+        title: "Submission Failed",
+        description: "Something went wrong. Please try again or contact us via WhatsApp.",
+      });
+    } finally {
+      setIsSending(false);
+    }
   };
 
   const socialLinks = [
@@ -114,26 +146,47 @@ export default function ContactPage() {
           {/* Form */}
           <div className="bg-card p-8 md:p-16 rounded-[3rem] md:rounded-[4rem] border border-white/5 shadow-2xl relative overflow-hidden h-fit">
             <div className="absolute top-0 right-0 w-32 h-32 bg-accent/5 blur-3xl pointer-events-none" />
-            <form onSubmit={handleSubmit} className="space-y-8 md:space-y-10 relative z-10">
+            <form ref={formRef} onSubmit={handleSubmit} className="space-y-8 md:space-y-10 relative z-10">
+              {/* Hidden field for timestamp */}
+              <input type="hidden" name="time" />
+              
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
                 <div className="space-y-4">
                   <Label htmlFor="name" className="text-white/60 font-bold uppercase tracking-widest text-[9px] md:text-[10px]">Full Name</Label>
-                  <Input id="name" placeholder="Derrick Binda" required className="h-14 md:h-16 bg-white/5 border-white/10 text-white rounded-2xl focus:border-accent transition-all placeholder:text-white/20 text-sm md:text-base" />
+                  <Input 
+                    id="name" 
+                    name="name"
+                    placeholder="Derrick Binda" 
+                    required 
+                    className="h-14 md:h-16 bg-white/5 border-white/10 text-white rounded-2xl focus:border-accent transition-all placeholder:text-white/20 text-sm md:text-base" 
+                  />
                 </div>
                 <div className="space-y-4">
-                  <Label htmlFor="email" className="text-white/60 font-bold uppercase tracking-widest text-[9px] md:text-[10px]">Email Address</Label>
-                  <Input id="email" type="email" placeholder="hello@example.com" required className="h-14 md:h-16 bg-white/5 border-white/10 text-white rounded-2xl focus:border-accent transition-all placeholder:text-white/20 text-sm md:text-base" />
+                  <Label htmlFor="from_email" className="text-white/60 font-bold uppercase tracking-widest text-[9px] md:text-[10px]">Email Address</Label>
+                  <Input 
+                    id="from_email" 
+                    name="from_email"
+                    type="email" 
+                    placeholder="hello@example.com" 
+                    required 
+                    className="h-14 md:h-16 bg-white/5 border-white/10 text-white rounded-2xl focus:border-accent transition-all placeholder:text-white/20 text-sm md:text-base" 
+                  />
                 </div>
               </div>
 
               <div className="space-y-4">
                 <Label htmlFor="service" className="text-white/60 font-bold uppercase tracking-widest text-[9px] md:text-[10px]">Interested Division</Label>
                 <div className="relative">
-                  <select id="service" className="w-full h-14 md:h-16 bg-white/5 border border-white/10 text-white rounded-2xl px-6 text-xs md:text-sm focus:border-accent outline-none appearance-none transition-all cursor-pointer">
+                  <select 
+                    id="service" 
+                    name="service"
+                    required
+                    className="w-full h-14 md:h-16 bg-white/5 border border-white/10 text-white rounded-2xl px-6 text-xs md:text-sm focus:border-accent outline-none appearance-none transition-all cursor-pointer"
+                  >
                     <option value="" className="bg-card">Select a division</option>
-                    <option value="arts" className="bg-card">Dezy Arts (Design & Print)</option>
-                    <option value="studios" className="bg-card">Dezy Studios (Photo & Video)</option>
-                    <option value="both" className="bg-card">Collaborative Project</option>
+                    <option value="Dezy Arts (Design & Print)" className="bg-card">Dezy Arts (Design & Print)</option>
+                    <option value="Dezy Studios (Photo & Video)" className="bg-card">Dezy Studios (Photo & Video)</option>
+                    <option value="Collaborative Project" className="bg-card">Collaborative Project</option>
                   </select>
                   <div className="absolute right-6 top-1/2 -translate-y-1/2 pointer-events-none opacity-20">
                     <ArrowRight className="w-4 h-4 rotate-90" />
@@ -143,11 +196,25 @@ export default function ContactPage() {
 
               <div className="space-y-4">
                 <Label htmlFor="message" className="text-white/60 font-bold uppercase tracking-widest text-[9px] md:text-[10px]">Your Vision</Label>
-                <Textarea id="message" placeholder="Tell us about the remarkable project you have in mind..." className="min-h-[150px] md:min-h-[200px] bg-white/5 border-white/10 text-white rounded-2xl p-6 focus:border-accent transition-all placeholder:text-white/20 text-sm md:text-base" required />
+                <Textarea 
+                  id="message" 
+                  name="message"
+                  placeholder="Tell us about the remarkable project you have in mind..." 
+                  className="min-h-[150px] md:min-h-[200px] bg-white/5 border-white/10 text-white rounded-2xl p-6 focus:border-accent transition-all placeholder:text-white/20 text-sm md:text-base" 
+                  required 
+                />
               </div>
 
-              <Button type="submit" className="w-full h-16 md:h-20 rounded-[2rem] md:rounded-[2.5rem] bg-white text-black hover:bg-white/90 text-lg md:text-xl font-bold shadow-2xl hover:scale-[1.02] transition-all">
-                SEND MESSAGE <Send className="ml-3 w-5 h-5 md:w-6 md:h-6" />
+              <Button 
+                type="submit" 
+                disabled={isSending}
+                className="w-full h-16 md:h-20 rounded-[2rem] md:rounded-[2.5rem] bg-white text-black hover:bg-white/90 text-lg md:text-xl font-bold shadow-2xl hover:scale-[1.02] transition-all disabled:opacity-70 disabled:hover:scale-100"
+              >
+                {isSending ? (
+                  <>SENDING... <Loader2 className="ml-3 w-5 h-5 md:w-6 md:h-6 animate-spin" /></>
+                ) : (
+                  <>SEND MESSAGE <Send className="ml-3 w-5 h-5 md:w-6 md:h-6" /></>
+                )}
               </Button>
             </form>
           </div>
