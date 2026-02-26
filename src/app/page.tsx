@@ -25,10 +25,10 @@ export default function Home() {
       <section className="relative min-h-[100svh] flex items-center justify-center overflow-hidden py-20">
         <div className="absolute inset-0 z-0">
           <Image
-            src={PlaceHolderImages.find(i => i.id === 'hero-bg')?.imageUrl || ''}
+            src="/hero-image/Hero-Image.jpg"
             alt="Hero Background"
             fill
-            className="object-cover opacity-20 grayscale"
+            className="object-cover opacity-20"
             priority
           />
           <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background" />
@@ -37,7 +37,7 @@ export default function Home() {
         <div className="relative z-10 text-center px-6 max-w-6xl mx-auto">
           <div className="inline-flex items-center gap-3 py-2 px-5 rounded-full bg-white/5 border border-white/10 text-white/60 font-bold mb-8 md:mb-10 animate-fade-in uppercase tracking-[0.2em] md:tracking-[0.4em] text-[9px] md:text-[10px]">
             <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-            Creative Powerhouse in Derby, UK
+            Creative Powerhouse in Coventry, UK
           </div>
           <h1 className="font-headline text-5xl sm:text-7xl md:text-[120px] font-bold text-white mb-8 md:mb-12 leading-[0.85] tracking-tighter animate-slide-up">
             DEZY <br/>

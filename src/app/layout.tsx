@@ -7,7 +7,7 @@ import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
   title: 'Dezy Enterprise | Creative Design & Visual Production',
-  description: 'Dezy Enterprise is a creative powerhouse based in Derby, UK, specializing in Dezy Arts (Design & Print) and Dezy Studios (Visual Media & Production).',
+  description: 'Dezy Enterprise is a creative powerhouse based in Coventry, UK, specializing in Dezy Arts (Design & Print) and Dezy Studios (Visual Media & Production).',
 };
 
 export default function RootLayout({

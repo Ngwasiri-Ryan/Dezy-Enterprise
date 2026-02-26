@@ -3,6 +3,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Mail, Phone, MapPin, ArrowUpRight, MessageCircle, Instagram, Facebook } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -54,7 +55,7 @@ const Footer = () => {
     { icon: Mail, text: 'info@dezyenterprise.com', href: 'mailto:info@dezyenterprise.com', label: 'Email' },
     { icon: Phone, text: '+44 7857 369910', href: 'tel:+447857369910', label: 'Phone (UK)' },
     { icon: MessageCircle, text: 'WhatsApp', href: 'https://wa.link/o0x965', label: 'Fastest Response', isWhatsApp: true },
-    { icon: MapPin, text: 'Derby, United Kingdom', label: 'Location', isStatic: true },
+    { icon: MapPin, text: 'Coventry, United Kingdom', label: 'Location', isStatic: true },
   ];
 
   return (
@@ -63,17 +64,17 @@ const Footer = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 md:gap-16 mb-16 md:mb-24">
           {/* Brand Column */}
           <div className="flex flex-col gap-6 md:gap-8">
-            <Link href="/" className="group flex items-center gap-3">
-              <div className="w-10 h-10 bg-white flex items-center justify-center rounded-xl transition-transform group-hover:scale-110">
-                <span className="text-black font-headline text-xl font-bold italic">D</span>
-              </div>
-              <div className="flex flex-col">
-                <span className="font-headline font-bold text-xl leading-none tracking-tight text-white">DEZY</span>
-                <span className="text-xs tracking-[0.3em] font-bold text-white/40 uppercase">Enterprise</span>
-              </div>
+            <Link href="/" className="group flex items-center transition-opacity hover:opacity-80">
+              <Image
+                src="/logo/logo.png"
+                alt="Dezy Enterprise"
+                width={640}
+                height={192}
+                className="h-48 w-auto object-contain transition-transform group-hover:scale-105"
+              />
             </Link>
             <p className="text-white/40 text-base leading-relaxed max-w-xs font-medium">
-              A dual-division creative house specializing in artisanal craft and cinematic production. Based in Derby, serving the world.
+              A dual-division creative house specializing in artisanal craft and cinematic production. Based in Coventry, serving the world.
             </p>
           </div>
 
@@ -176,7 +177,7 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="pt-8 md:pt-12 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8 text-xs font-bold uppercase tracking-[0.3em] text-white/20 text-center md:text-left">
-          <p>© {currentYear} Dezy Enterprise. Built with care in Derby, UK.</p>
+          <p>© {currentYear} Dezy Enterprise. Based in Coventry, UK.</p>
           <div className="flex items-center gap-6 md:gap-10">
             <Link href="#" className="hover:text-white transition-colors">Privacy Policy</Link>
             <Link href="#" className="hover:text-white transition-colors">Terms of Service</Link>

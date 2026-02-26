@@ -304,7 +304,7 @@ export default function ContactPage() {
                   <MapPin className="w-6 h-6 md:w-7 md:h-7 text-accent" />
                 </div>
                 <div>
-                  <h4 className="text-white font-bold text-xl md:text-2xl mb-2">Derby, United Kingdom</h4>
+                  <h4 className="text-white font-bold text-xl md:text-2xl mb-2">Coventry, United Kingdom</h4>
                   <p className="text-white/40 text-sm md:text-base leading-relaxed font-medium">
                     Operating internationally from our UK headquarters. Available for global travel and remote design sessions.
                   </p>

@@ -4,6 +4,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Menu, X, ChevronDown, Sparkles, Camera, Instagram, Phone, MessageCircle, Code2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -87,14 +88,15 @@ const Navbar = () => {
         scrolled ? "bg-background/95 backdrop-blur-xl py-4 border-b border-white/5" : "bg-transparent py-6 md:py-8"
       )}>
         <div className="max-w-[1400px] mx-auto px-6 lg:px-12 flex items-center justify-between">
-          <Link href="/" className="group flex items-center gap-3">
-            <div className="w-9 h-9 md:w-10 md:h-10 bg-white flex items-center justify-center rounded-xl transition-transform group-hover:scale-110">
-              <span className="text-black font-headline text-lg md:text-xl font-bold italic">D</span>
-            </div>
-            <div className="flex flex-col">
-              <span className="font-headline font-bold text-lg md:text-xl leading-none tracking-tight text-white">DEZY</span>
-              <span className="text-[8px] md:text-[9px] tracking-[0.3em] font-bold text-muted-foreground uppercase">Enterprise</span>
-            </div>
+          <Link href="/" className="group flex items-center transition-opacity hover:opacity-80">
+            <Image
+              src="/logo/logo.png"
+              alt="Dezy Enterprise"
+              width={160}
+              height={40}
+              className="h-20 w-auto object-contain transition-transform group-hover:scale-105"
+              priority
+            />
           </Link>
 
           {/* Desktop Nav */}
@@ -212,6 +214,16 @@ const Navbar = () => {
             </button>
 
             <div className="flex flex-col items-center gap-6 text-center p-6 w-full max-h-full overflow-y-auto">
+              {/* Mobile Logo */}
+              <Link href="/" onClick={() => setIsOpen(false)} className="mb-2">
+                <Image
+                  src="/logo/logo.png"
+                  alt="Dezy Enterprise"
+                  width={140}
+                  height={35}
+                  className="h-9 w-auto object-contain"
+                />
+              </Link>
               {/* Primary Links */}
               <div className="flex flex-col gap-5">
                 {navLinks.map((link) => (

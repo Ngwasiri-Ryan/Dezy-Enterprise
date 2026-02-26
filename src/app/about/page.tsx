@@ -4,7 +4,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Target, Heart, Zap, Award, Globe, Sparkles, Milestone, Code2, Handshake } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Testimonials from '@/components/sections/Testimonials';
 
 export default function AboutPage() {
@@ -17,7 +16,7 @@ export default function AboutPage() {
 
   const timeline = [
     { year: '2018', title: 'The Genesis', desc: 'Founded in Buea, Cameroon as a small design studio focused on brand identity.' },
-    { year: '2020', title: 'The Expansion', desc: 'Relocated to Derby, United Kingdom, bringing a rich cultural perspective to the UK creative scene.' },
+    { year: '2020', title: 'The Expansion', desc: 'Relocated to Coventry, United Kingdom, bringing a rich cultural perspective to the UK creative scene.' },
     { year: '2022', title: 'Dual Power', desc: 'Formally split into Dezy Arts and Dezy Studios to offer specialized creative excellence.' },
     { year: 'Today', title: 'Global Impact', desc: 'Serving a diverse portfolio of luxury brands and passionate individuals worldwide.' },
   ];
@@ -40,7 +39,7 @@ export default function AboutPage() {
               Dezy Enterprise started as a dream in Buea, Cameroon. Our founder’s vision was simple: to create a hub where art and technology could coexist, producing visuals that didn't just look good, but felt meaningful.
             </p>
             <p>
-              In 2020, we brought that vision to Derby, United Kingdom. Since then, we've grown from a small design studio into a multi-divisional creative enterprise, serving clients across the UK and internationally.
+              In 2020, we brought that vision to Coventry, United Kingdom. Since then, we've grown from a small design studio into a multi-divisional creative enterprise, serving clients across the UK and internationally.
             </p>
             <p>
               Today, Dezy Arts and Dezy Studios stand as testaments to our dedication to craftsmanship. We combine traditional techniques like screen printing and stone engraving with cutting-edge visual production and graphic design.
@@ -48,11 +47,10 @@ export default function AboutPage() {
           </div>
           <div className="relative aspect-[3/4] rounded-[2.5rem] md:rounded-[3.5rem] overflow-hidden shadow-2xl border border-white/5 w-full max-w-md mx-auto lg:max-w-none">
              <Image 
-              src={PlaceHolderImages.find(i => i.id === 'founder-portrait')?.imageUrl || ''}
-              alt="Founder Portrait"
+              src="/ceo/ceo.jpeg"
+              alt="Derrick Binda — Founder & Creative Director"
               fill
-              className="object-cover grayscale hover:grayscale-0 transition-all duration-1000"
-              data-ai-hint="professional portrait"
+              className="object-cover object-top grayscale hover:grayscale-0 transition-all duration-1000"
             />
             <div className="absolute bottom-6 left-6 right-6 md:bottom-12 md:left-12 md:right-12 bg-black/40 backdrop-blur-2xl p-6 md:p-8 rounded-2xl md:rounded-3xl border border-white/10">
               <p className="text-white font-bold text-xl md:text-2xl mb-1">Derrick Binda</p>

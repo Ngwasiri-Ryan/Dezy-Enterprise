@@ -59,24 +59,28 @@ export default function WebDevelopmentPage() {
       title: "Burger Delight 🍔",
       desc: "A premium, high-end burger restaurant website with immersive visuals and interactive menu experience",
       link: "https://burger-site-taupe.vercel.app",
+      img: "/websites/Burger_Delight.png",
       features: ["Custom Design", "Interactive Menu", "Reservation System"]
     },
     {
       title: "Lens View 📸",
       desc: "An elegant, minimalist photography portfolio for professional visual storytellers",
       link: "https://lens-view-4l8e.vercel.app",
+      img: "/websites/Lens_View.png",
       features: ["Minimalist Design", "Gallery Optimization", "Client Proofing"]
     },
     {
       title: "CyberLounge 🎮",
       desc: "A futuristic, neon-inspired gaming lounge platform for immersive community engagement",
       link: "https://cyberlounge-five.vercel.app",
+      img: "/websites/Cyber_Lounge.png",
       features: ["Neon Aesthetics", "Event Booking", "Member Portal"]
     },
     {
       title: "Luminea Cosmetics 💄",
       desc: "A luxury skincare and cosmetics e-commerce experience with elegant pastel aesthetics",
       link: "https://luminea.vercel.app",
+      img: "/websites/Luminea_Cosmetics.png",
       features: ["E-commerce", "Product Catalog", "Checkout Flow"]
     }
   ];
@@ -106,7 +110,7 @@ export default function WebDevelopmentPage() {
     },
     {
       title: "Local + International",
-      desc: "Based in Derby but serving clients globally. Your timezone, your language, your needs—we provide high-performance digital solutions worldwide.",
+      desc: "Based in Coventry but serving clients globally. Your timezone, your language, your needs—we provide high-performance digital solutions worldwide.",
       icon: Globe
     }
   ];
@@ -245,10 +249,11 @@ export default function WebDevelopmentPage() {
               <div key={p.title} className="group bg-card rounded-[2.5rem] md:rounded-[3.5rem] overflow-hidden border border-white/5 flex flex-col">
                 <div className="relative aspect-[16/10] overflow-hidden bg-secondary">
                   <Image 
-                    src={`https://picsum.photos/seed/web-${idx}/1200/800`}
+                    src={p.img}
                     alt={p.title}
                     fill
                     className="object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 group-hover:scale-105"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
                   />
                   <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-4">
                     <Button asChild className="bg-[#06A77D] text-white rounded-xl font-bold px-6 md:px-8 h-11 md:h-12 transition-all hover:scale-105 hover:bg-[#06A77D]/90 text-sm md:text-base">
